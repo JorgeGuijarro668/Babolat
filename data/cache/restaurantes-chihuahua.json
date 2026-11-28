@@ -1,0 +1,973 @@
+{
+  "reference": {
+    "lat": 28.6353,
+    "lng": -106.0889,
+    "radiusKm": 2.5
+  },
+  "metadata": {
+    "consultedOn": "2026-11-28",
+    "coordinateNotes": "Tres locales de Plaza del Mariachi usan la coordenada municipal de la plaza. Peperoncino usa el centro del edificio. Amorevino usa el registro DENUE 614483 de mayo de 2025. El catálogo estatal y Rappi sitúan Konga Burger en el número 109. Uber Eats usa el 106 para la carta de esa sucursal.",
+    "locationAttribution": "© OpenStreetMap contributors para las filas que enlazan a OpenStreetMap. Datos de esas ubicaciones bajo ODbL: https://www.openstreetmap.org/copyright",
+    "priceNotes": "Precios publicados en MXN. Los marcados como entrega pueden variar con respecto a la carta del local. La carta de desayunos de Nómada muestra actualización del 12 de marzo de 2026.",
+    "flavorNotes": "Estimaciones manuales a partir de los nombres e ingredientes del menú. En ejes sin evidencia se usa la base de la aplicación.",
+    "reviewNotes": "Las fichas enlazan a Google Maps para consulta. El catálogo no almacena texto ni datos de autores de Maps. reviews se reserva para reseñas con permiso de reutilización."
+  },
+  "restaurants": [
+    {
+      "id": "el-poeta-centro",
+      "name": "El Poeta",
+      "address": "Guadalupe Victoria 202",
+      "lat": 28.6355648,
+      "lng": -106.0770034,
+      "cuisine": "mexicana",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/el-poeta/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=El+Poeta+Guadalupe+Victoria+202%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://centralhb.com/es/el-poeta/",
+      "priceSource": "carta",
+      "menu": [
+        {
+          "name": "Risotto norteño",
+          "priceMXN": 240,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4,
+            "cremoso": 4.5,
+            "pesado": 3.5,
+            "lacteo": 4,
+            "temperatura": 4.5
+          }
+        },
+        {
+          "name": "Enchiladas de requesón",
+          "priceMXN": 160,
+          "technique": "otro",
+          "flavor": {
+            "cremoso": 3.5,
+            "lacteo": 4.5,
+            "picante": 2.5,
+            "salado": 3.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Crema de chilaca",
+          "priceMXN": 100,
+          "technique": "guisado",
+          "flavor": {
+            "cremoso": 4.5,
+            "lacteo": 3.5,
+            "picante": 2.5,
+            "herbal": 2.5,
+            "temperatura": 4.5
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "dega-centro",
+      "name": "Degá Centro",
+      "address": "Guadalupe Victoria 409",
+      "lat": 28.6352901,
+      "lng": -106.0775757,
+      "cuisine": "mexicana",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/dega/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Deg%C3%A1+Centro+Guadalupe+Victoria+409%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/dega-suc-zona-centro/HWfH7fAMU7CDBRa6h1CcQQ",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Machaca con huevo",
+          "priceMXN": 175,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4,
+            "salado": 4,
+            "pesado": 3,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Chilaquiles rojos o verdes",
+          "priceMXN": 150,
+          "technique": "frito",
+          "flavor": {
+            "crujiente": 3.5,
+            "acido": 2.5,
+            "picante": 2.5,
+            "lacteo": 2.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Plato tarahumara",
+          "priceMXN": 165,
+          "technique": "guisado",
+          "flavor": {
+            "salado": 4,
+            "umami": 4,
+            "pesado": 3.5,
+            "cremoso": 2.5,
+            "picante": 2,
+            "lacteo": 3.5,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "el-hojaldre-centro",
+      "name": "El Hojaldre",
+      "address": "Ignacio Allende 200",
+      "lat": 28.634302,
+      "lng": -106.07497,
+      "cuisine": "desayunos",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/el-hojaldre/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=El+Hojaldre+Ignacio+Allende+200%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://web.didiglobal.com/mx/food/chihuahua-chh/el-hojaldre/5764607631008989316/",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Huevos norteños",
+          "priceMXN": 286,
+          "technique": "otro",
+          "flavor": {
+            "umami": 3,
+            "salado": 3.5,
+            "pesado": 3,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Tarta de huevo",
+          "priceMXN": 288,
+          "technique": "horneado",
+          "flavor": {
+            "crujiente": 3.5,
+            "cremoso": 3.5,
+            "lacteo": 3.5,
+            "pesado": 3,
+            "temperatura": 3
+          }
+        },
+        {
+          "name": "Wunder Kammer",
+          "priceMXN": 280,
+          "technique": "otro",
+          "flavor": {
+            "umami": 4,
+            "salado": 3.5,
+            "herbal": 2.5,
+            "cremoso": 3,
+            "lacteo": 3,
+            "crujiente": 2.5,
+            "pesado": 3.5,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "taqueria-obregon-mariachi",
+      "name": "Taquería Obregón",
+      "address": "Juan Aldama 1304",
+      "lat": 28.6400445,
+      "lng": -106.0716674,
+      "cuisine": "tacos",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/plaza-del-mariachi/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taquer%C3%ADa+Obreg%C3%B3n+Juan+Aldama+1304%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/taqueria-obregon-plaza-mariachi/rqt954WwVv636rkyOQQfqw",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Taco de asada",
+          "priceMXN": 60,
+          "technique": "asado",
+          "flavor": {
+            "ahumado": 4,
+            "umami": 4,
+            "salado": 3.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Lorenza especial",
+          "priceMXN": 83,
+          "technique": "asado",
+          "flavor": {
+            "crujiente": 4,
+            "lacteo": 3.5,
+            "umami": 4,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Chorreada sonorense",
+          "priceMXN": 125,
+          "technique": "asado",
+          "flavor": {
+            "lacteo": 4,
+            "cremoso": 3,
+            "umami": 4,
+            "pesado": 4,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "siete-palos-mariachi",
+      "name": "Siete Palos",
+      "address": "Juan Aldama 1300-3",
+      "lat": 28.6400445,
+      "lng": -106.0716674,
+      "cuisine": "mariscos",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/plaza-del-mariachi/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Siete+Palos+Juan+Aldama+1300-3%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/siete-palos/MfMVovQjU9mAFPHD04WQEw",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Cóctel Siete Palos",
+          "priceMXN": 180,
+          "technique": "otro",
+          "flavor": {
+            "acido": 3.5,
+            "citrico": 3.5,
+            "umami": 3,
+            "dulce": 2.5,
+            "temperatura": 0.8
+          }
+        },
+        {
+          "name": "Aguachile clásico",
+          "priceMXN": 240,
+          "technique": "crudo",
+          "flavor": {
+            "acido": 4.5,
+            "citrico": 4.5,
+            "picante": 4,
+            "crujiente": 2.5,
+            "temperatura": 1
+          }
+        },
+        {
+          "name": "Ceviche mixto",
+          "priceMXN": 250,
+          "technique": "crudo",
+          "flavor": {
+            "acido": 4,
+            "citrico": 4,
+            "herbal": 2.5,
+            "umami": 3,
+            "crujiente": 2.5,
+            "temperatura": 1
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "huitziloporky-mariachi",
+      "name": "Huitziloporky",
+      "address": "Juan Aldama 1300",
+      "lat": 28.6400445,
+      "lng": -106.0716674,
+      "cuisine": "mexicana",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/plaza-del-mariachi/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Huitziloporky+Juan+Aldama+1300%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/huitziloporky-plaza-mariachi-chihuahua/4Eq4SqexXryvzL2Mb5SKuw",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Coliflor asada",
+          "priceMXN": 159.9,
+          "technique": "asado",
+          "flavor": {
+            "herbal": 2.5,
+            "ahumado": 3,
+            "crujiente": 3,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Torta barbacoa de picaña",
+          "priceMXN": 149.9,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4.5,
+            "crujiente": 3,
+            "salado": 3.5,
+            "pesado": 4,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Fish and chips",
+          "priceMXN": 129.9,
+          "technique": "frito",
+          "flavor": {
+            "crujiente": 4.5,
+            "salado": 3.5,
+            "umami": 3,
+            "pesado": 4,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "peperoncino-calle-24",
+      "name": "Peperoncino Calle 24",
+      "address": "Calle 24 2410, Mirador",
+      "lat": 28.634047,
+      "lng": -106.093616,
+      "cuisine": "italiana",
+      "locationUrl": "https://www.openstreetmap.org/way/482491679",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Peperoncino+Calle+24+Calle+24+2410%2C+Mirador%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/peperoncino-calle-24/RIkFmlwkRsuQr1hZDY_pzw",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Fettuccine chipotle con camarón",
+          "priceMXN": 358,
+          "technique": "guisado",
+          "flavor": {
+            "cremoso": 4,
+            "lacteo": 3.5,
+            "umami": 4,
+            "picante": 3,
+            "ahumado": 2.5,
+            "temperatura": 4.5,
+            "pesado": 4
+          }
+        },
+        {
+          "name": "Pizza Peperoni",
+          "priceMXN": 222,
+          "technique": "horneado",
+          "flavor": {
+            "salado": 4,
+            "umami": 4,
+            "crujiente": 3,
+            "lacteo": 4,
+            "especiado": 2.5,
+            "temperatura": 4.5,
+            "pesado": 4
+          }
+        },
+        {
+          "name": "Lasagna",
+          "priceMXN": 282,
+          "technique": "horneado",
+          "flavor": {
+            "cremoso": 4,
+            "lacteo": 4,
+            "umami": 4,
+            "temperatura": 4.5,
+            "pesado": 4.5
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "nomada-victoria",
+      "name": "Nómada Paradero Gastronómico",
+      "address": "Guadalupe Victoria 200, piso 6",
+      "lat": 28.6357125,
+      "lng": -106.0767582,
+      "cuisine": "mexicana",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/nomada-paradero-gastronomico/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=N%C3%B3mada+Paradero+Gastron%C3%B3mico+Guadalupe+Victoria+200%2C+piso+6%2C+Chihuahua%2C+M%C3%A9xico&query_place_id=ChIJGwcDVpND6oYRy5WHNr8dj1A",
+      "menuUrl": "https://www.opentable.com.mx/r/nomada-paradero-gastronomico-chihuahua",
+      "priceSource": "carta",
+      "menu": [
+        {
+          "name": "Avena Nómada",
+          "priceMXN": 90,
+          "technique": "horneado",
+          "flavor": {
+            "crujiente": 3,
+            "cremoso": 4,
+            "dulce": 4,
+            "acido": 2.5,
+            "citrico": 2.5,
+            "especiado": 2,
+            "temperatura": 2
+          }
+        },
+        {
+          "name": "Mollete",
+          "priceMXN": 129,
+          "technique": "horneado",
+          "flavor": {
+            "salado": 3.5,
+            "lacteo": 4,
+            "umami": 3.5,
+            "crujiente": 3,
+            "temperatura": 4,
+            "cremoso": 3.5,
+            "picante": 2,
+            "acido": 2.5,
+            "pesado": 3.5
+          }
+        },
+        {
+          "name": "Cuatrero",
+          "priceMXN": 129,
+          "technique": "asado",
+          "flavor": {
+            "acido": 2.5,
+            "umami": 4,
+            "cremoso": 3.5,
+            "lacteo": 4,
+            "salado": 3.5,
+            "pesado": 3.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Kuira",
+          "priceMXN": 90,
+          "technique": "crudo",
+          "flavor": {
+            "dulce": 4,
+            "acido": 2.5,
+            "crujiente": 3.5,
+            "lacteo": 2.5,
+            "temperatura": 1,
+            "pesado": 1.5
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "amorevino-centro",
+      "name": "Amorevino Pasta y Pizza Centro",
+      "address": "Segunda 801-B",
+      "lat": 28.63485,
+      "lng": -106.075501,
+      "cuisine": "italiana",
+      "locationUrl": "https://eurek.mx/negocio/amorevino-pasta-y-pizza-614483/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Amorevino+Pasta+y+Pizza+Centro+Segunda+801-B%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/amorevino-pasta-y-pizza-centro/bKTzrkExRDOB8rSNGhLugQ",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Pizza veggie",
+          "priceMXN": 145,
+          "technique": "horneado",
+          "flavor": {
+            "crujiente": 3.5,
+            "herbal": 3,
+            "lacteo": 3,
+            "umami": 3,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Pizza formaggi",
+          "priceMXN": 145,
+          "technique": "horneado",
+          "flavor": {
+            "cremoso": 4,
+            "lacteo": 5,
+            "pesado": 4,
+            "salado": 4,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Pizza gamberetti",
+          "priceMXN": 160,
+          "technique": "horneado",
+          "flavor": {
+            "umami": 4,
+            "salado": 3.5,
+            "crujiente": 3,
+            "lacteo": 3,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "cafe-de-la-tercera",
+      "name": "Café de la Tercera",
+      "address": "Calle Tercera 805",
+      "lat": 28.6362057,
+      "lng": -106.0740561,
+      "cuisine": "cafetería",
+      "locationUrl": "https://www.comeleal.com/menu/NfN66BVOrXNPkp3J9AE1",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+de+la+Tercera+Calle+Tercera+805%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/cafe-de-la-tercera-chihuahua/kmKjPkQ4QTC-PB7Gxj4GgA",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Chilaquiles",
+          "priceMXN": 150,
+          "technique": "frito",
+          "flavor": {
+            "crujiente": 3.5,
+            "acido": 2.5,
+            "lacteo": 2.5,
+            "picante": 2.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Huevos rotados",
+          "priceMXN": 190,
+          "technique": "otro",
+          "flavor": {
+            "umami": 3.5,
+            "salado": 3,
+            "cremoso": 3,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Omelette Bear",
+          "priceMXN": 180,
+          "technique": "otro",
+          "flavor": {
+            "umami": 3,
+            "salado": 3,
+            "cremoso": 3,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "il-fornaio-mirador",
+      "name": "Il Fornaio",
+      "address": "Av. Mirador 3723",
+      "lat": 28.6407224,
+      "lng": -106.0970302,
+      "cuisine": "italiana",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/il-fornaio/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Il+Fornaio+Av.+Mirador+3723%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://ilfornaiocuu.com/assets/menu3.jpg",
+      "priceSource": "carta",
+      "menu": [
+        {
+          "name": "Pasta al pomodoro",
+          "priceMXN": 180,
+          "technique": "guisado",
+          "flavor": {
+            "acido": 3.5,
+            "umami": 3.5,
+            "herbal": 2.5,
+            "temperatura": 4.5
+          }
+        },
+        {
+          "name": "Lasagna di spinaci",
+          "priceMXN": 200,
+          "technique": "horneado",
+          "flavor": {
+            "cremoso": 4,
+            "lacteo": 4,
+            "herbal": 2.5,
+            "pesado": 4,
+            "temperatura": 4.5
+          }
+        },
+        {
+          "name": "Pasta alle vongole bianchi",
+          "priceMXN": 250,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4,
+            "salado": 4,
+            "herbal": 2.5,
+            "temperatura": 4.5
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "los-mezquites-cuauhtemoc",
+      "name": "Los Mezquites",
+      "address": "Av. Cuauhtémoc 2809",
+      "lat": 28.6287663,
+      "lng": -106.0838657,
+      "cuisine": "carnes",
+      "locationUrl": "https://www.openstreetmap.org/node/10266527449",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Los+Mezquites+Av.+Cuauht%C3%A9moc+2809%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.rappi.com.mx/restaurantes/1923234601-los-mezquites",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Tacos de rib eye",
+          "priceMXN": 170,
+          "technique": "asado",
+          "flavor": {
+            "ahumado": 3.5,
+            "umami": 4.5,
+            "salado": 4,
+            "picante": 3,
+            "temperatura": 4.5
+          }
+        },
+        {
+          "name": "Tripitas de leche",
+          "priceMXN": 150,
+          "technique": "asado",
+          "flavor": {
+            "crujiente": 4,
+            "umami": 4,
+            "herbal": 2.5,
+            "picante": 3,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Ensalada de la casa",
+          "priceMXN": 115,
+          "technique": "crudo",
+          "flavor": {
+            "crujiente": 4,
+            "herbal": 4,
+            "acido": 2,
+            "lacteo": 2.5,
+            "temperatura": 1,
+            "pesado": 1
+          }
+        },
+        {
+          "name": "Filete de mero",
+          "priceMXN": 250,
+          "technique": "otro",
+          "flavor": {
+            "umami": 3.5,
+            "herbal": 2.5,
+            "temperatura": 4,
+            "pesado": 2
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "enrizos-centro",
+      "name": "Enrizos Centro Histórico",
+      "address": "Antonio de Escorza 1318",
+      "lat": 28.6400351,
+      "lng": -106.0712234,
+      "cuisine": "montados",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/enrizos-centro-historico/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Enrizos+Centro+Hist%C3%B3rico+Antonio+de+Escorza+1318%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://web.didiglobal.com/mx/food/chihuahua-chh/enrizos-centro-historico/5764607536020586631/",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Montado de bistec ranchero",
+          "priceMXN": 64,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4,
+            "salado": 3.5,
+            "lacteo": 3.5,
+            "picante": 2.5,
+            "pesado": 3.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Montado de chile pasado",
+          "priceMXN": 56,
+          "technique": "guisado",
+          "flavor": {
+            "picante": 3.5,
+            "especiado": 3.5,
+            "ahumado": 2.5,
+            "lacteo": 3.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Montado de rajas con crema",
+          "priceMXN": 56,
+          "technique": "guisado",
+          "flavor": {
+            "cremoso": 4.5,
+            "lacteo": 4.5,
+            "picante": 2.5,
+            "herbal": 2.5,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "la-casa-restaurante",
+      "name": "La Casa Restaurante",
+      "address": "José María Morelos 1414",
+      "lat": 28.6308076,
+      "lng": -106.078903,
+      "cuisine": "mexicana",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/la-casa-restaurante/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=La+Casa+Restaurante+Jos%C3%A9+Mar%C3%ADa+Morelos+1414%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.rappi.com.mx/restaurantes/1923214554-la-casa-restaurante",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Omelette poblano",
+          "priceMXN": 200,
+          "technique": "otro",
+          "flavor": {
+            "umami": 3,
+            "lacteo": 3,
+            "cremoso": 3.5,
+            "picante": 2.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Pechuga en mole",
+          "priceMXN": 200,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4,
+            "dulce": 2.5,
+            "especiado": 4,
+            "picante": 2.5,
+            "cremoso": 3,
+            "temperatura": 4.5
+          }
+        },
+        {
+          "name": "Enfrijoladas de deshebrada",
+          "priceMXN": 200,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 3.5,
+            "salado": 3,
+            "cremoso": 4,
+            "pesado": 3.5,
+            "temperatura": 4.5
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "konga-burger-centro",
+      "name": "Konga Burger Centro",
+      "address": "Calle 15 109",
+      "lat": 28.6413311,
+      "lng": -106.0731463,
+      "cuisine": "hamburguesas",
+      "locationUrl": "https://www.chihuahuaestuyo.app/restaurantes/i/97063767/konga-burger-centro",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Konga+Burger+Centro+Calle+15+109%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/konga-burger/xoILtA3bRqqjxIcINBPrRQ",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Hamburguesa Beyond",
+          "priceMXN": 175,
+          "technique": "asado",
+          "flavor": {
+            "umami": 3.5,
+            "salado": 3.5,
+            "pesado": 3,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Hamburguesa Centro",
+          "priceMXN": 150,
+          "technique": "asado",
+          "flavor": {
+            "umami": 4,
+            "salado": 3.5,
+            "pesado": 3.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Hamburguesa Champi",
+          "priceMXN": 140,
+          "technique": "asado",
+          "flavor": {
+            "umami": 4.5,
+            "cremoso": 3,
+            "salado": 3.5,
+            "pesado": 3.5,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "escuadron-centro",
+      "name": "Escuadrón Montados y Burritos Centro",
+      "address": "Xicoténcatl 2603",
+      "lat": 28.6335446,
+      "lng": -106.0671595,
+      "cuisine": "montados",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/escuadron-montados-y-burritos/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Escuadr%C3%B3n+Montados+y+Burritos+Centro+Xicot%C3%A9ncatl+2603%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.ubereats.com/mx/store/escuadron-montados-y-burritos-centro/_xfjcQVUTtqJCrliat_eXQ",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Montado de costilla verde (460 g)",
+          "priceMXN": 199,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4,
+            "lacteo": 3.5,
+            "acido": 2.5,
+            "picante": 2.5,
+            "pesado": 4,
+            "temperatura": 4.5
+          }
+        },
+        {
+          "name": "Montado de discada (460 g)",
+          "priceMXN": 199,
+          "technique": "asado",
+          "flavor": {
+            "umami": 4.5,
+            "salado": 4,
+            "ahumado": 3,
+            "lacteo": 3.5,
+            "pesado": 4,
+            "temperatura": 4.5
+          }
+        },
+        {
+          "name": "Burrito combinado dos guisos (360 g)",
+          "priceMXN": 169,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 3.5,
+            "salado": 3.5,
+            "pesado": 3.5,
+            "temperatura": 4
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "taller-del-chef-centro",
+      "name": "El Taller del Chef Centro",
+      "address": "Av. Independencia 1414",
+      "lat": 28.6341217,
+      "lng": -106.0737147,
+      "cuisine": "japonesa",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/el-taller-del-chef/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=El+Taller+del+Chef+Centro+Av.+Independencia+1414%2C+Chihuahua%2C+M%C3%A9xico&query_place_id=ChIJ80qk6FJD6oYRaYQ_BITYdow",
+      "menuUrl": "https://www.ubereats.com/mx/store/el-taller-del-chef/7NV5CA0CXq-p-G2g26Wgcg",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Spicy Tokio ramen",
+          "priceMXN": 279,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4.5,
+            "picante": 4,
+            "salado": 4,
+            "especiado": 3.5,
+            "temperatura": 4.7,
+            "pesado": 3.5
+          }
+        },
+        {
+          "name": "Gerrard ramen",
+          "priceMXN": 269,
+          "technique": "guisado",
+          "flavor": {
+            "umami": 4.5,
+            "picante": 3.5,
+            "salado": 4,
+            "herbal": 2.5,
+            "temperatura": 4.7,
+            "pesado": 3
+          }
+        },
+        {
+          "name": "Ten shin han",
+          "priceMXN": 275,
+          "technique": "frito",
+          "flavor": {
+            "umami": 4,
+            "crujiente": 4,
+            "salado": 4,
+            "dulce": 3,
+            "pesado": 4,
+            "temperatura": 4.3
+          }
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "la-sotoleria-centro",
+      "name": "La Sotolería Centro",
+      "address": "José María Morelos 801",
+      "lat": 28.6355253,
+      "lng": -106.0747548,
+      "cuisine": "mexicana",
+      "locationUrl": "https://visitachihuahuacapital.com/directorio/la-sotoleria/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=La+Sotoler%C3%ADa+Centro+Jos%C3%A9+Mar%C3%ADa+Morelos+801%2C+Chihuahua%2C+M%C3%A9xico",
+      "menuUrl": "https://www.rappi.com.mx/restaurantes/1930412593-la-sotoleria",
+      "priceSource": "entrega",
+      "menu": [
+        {
+          "name": "Tacos de portobello (3 piezas)",
+          "priceMXN": 143,
+          "technique": "asado",
+          "flavor": {
+            "umami": 4,
+            "herbal": 3.5,
+            "especiado": 2.5,
+            "temperatura": 4,
+            "pesado": 2
+          }
+        },
+        {
+          "name": "Chile pasado con queso",
+          "priceMXN": 131,
+          "technique": "guisado",
+          "flavor": {
+            "picante": 3.5,
+            "lacteo": 4,
+            "cremoso": 4,
+            "especiado": 3.5,
+            "temperatura": 4
+          }
+        },
+        {
+          "name": "Hamburguesa de portobello",
+          "priceMXN": 167,
+          "technique": "asado",
+          "flavor": {
+            "umami": 4,
+            "herbal": 3,
+            "crujiente": 3,
+            "pesado": 2.5,
+            "temperatura": 3.5
+          }
+        }
+      ],
+      "reviews": []
+    }
+  ]
+}

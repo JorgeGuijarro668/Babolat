@@ -1,0 +1,5 @@
+.env*
+data/privado/
+data/cache/
+docs/
+ideation/
