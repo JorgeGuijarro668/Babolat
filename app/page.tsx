@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { TarjetaPaladar } from '@/components/TarjetaPaladar';
 import { ReciboLectura } from '@/components/ReciboLectura';
 import { MapaCercano } from '@/components/MapaCercano';
+import { PedirAcceso } from '@/components/PedirAcceso';
 import {
   type AnalisisRespuesta,
   VENUE_COORD,
@@ -84,16 +85,30 @@ export default function HomePage() {
   const paraTi = (res?.matches ?? []).filter((m) => m.tipo !== 'para-cambiar');
   const mejorMatch = paraTi[0];
   const mejorLugar = mejorMatch ? buscarLugar(mejorMatch.restaurantId) : undefined;
-  const mejorPlatillo =
-    mejorLugar?.menu?.find((d) => d.id === mejorMatch?.recommendedDishId) ?? mejorLugar?.menu?.[0];
+  const mejorOpciones =
+    mejorMatch?.opciones && mejorMatch.opciones.length > 0
+      ? mejorMatch.opciones.slice(0, 3)
+      : (mejorLugar?.menu ?? []).slice(0, 3).map((d) => ({
+          dishId: d.id,
+          name: d.name,
+          priceMXN: d.priceMXN,
+          nota: d.cuisine,
+        }));
   const mejorKm = mejorLugar
     ? distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, mejorLugar.lat, mejorLugar.lng)
     : 0;
 
   const paraCambiarMatch = (res?.matches ?? []).find((m) => m.tipo === 'para-cambiar');
   const cambiarLugar = paraCambiarMatch ? buscarLugar(paraCambiarMatch.restaurantId) : undefined;
-  const cambiarPlatillo =
-    cambiarLugar?.menu?.find((d) => d.id === paraCambiarMatch?.recommendedDishId) ?? cambiarLugar?.menu?.[0];
+  const cambiarOpciones =
+    paraCambiarMatch?.opciones && paraCambiarMatch.opciones.length > 0
+      ? paraCambiarMatch.opciones.slice(0, 3)
+      : (cambiarLugar?.menu ?? []).slice(0, 3).map((d) => ({
+          dishId: d.id,
+          name: d.name,
+          priceMXN: d.priceMXN,
+          nota: d.cuisine,
+        }));
   const cambiarKm = cambiarLugar
     ? distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, cambiarLugar.lat, cambiarLugar.lng)
     : 0;
@@ -145,6 +160,7 @@ export default function HomePage() {
           </div>
 
           <div className="ed-text-actions">
+            <PedirAcceso />
             <button type="button" className="ed-link-btn" onClick={() => inputRef.current?.click()}>
               Subir capturas o recibos
             </button>
@@ -179,26 +195,19 @@ export default function HomePage() {
               <a href="/api/correo/login" className="ed-link-muted">
                 Conectar mi Gmail
               </a>
+              <PedirAcceso />
               <button type="button" className="ed-link-muted" onClick={() => inputRef.current?.click()}>
                 Subir otros recibos
               </button>
             </div>
           </section>
 
-          {/* PANTALLA 2: QUÉ PEDIR HOY + MINI MAPA */}
+          {/* PANTALLA 2: LUGAR PRINCIPAL CON 3 OPCIONES + MINI MAPA */}
           {mejorLugar && (
             <section className="ed-block">
-              <p className="ed-kicker">Qué pedir hoy</p>
+              <p className="ed-kicker">Tu mejor lugar cerca hoy</p>
               <h2 className="ed-display">
-                {mejorPlatillo ? (
-                  <>
-                    Pide <em>{mejorPlatillo.name}</em> en {mejorLugar.name}, {tiempoCaminando(mejorKm)}.
-                  </>
-                ) : (
-                  <>
-                    Ve a <em>{mejorLugar.name}</em>, {tiempoCaminando(mejorKm)}.
-                  </>
-                )}
+                <em>{mejorLugar.name}</em>, {tiempoCaminando(mejorKm)}.
               </h2>
 
               <p className="ed-sub" style={{ color: 'var(--ink)' }}>
@@ -206,6 +215,20 @@ export default function HomePage() {
                   ? `${limpiarCita(mejorMatch.reasons[1])}.`
                   : `Va directo con lo ${rasgos.slice(0, 2).join(' y ')} que más disfrutas.`}
               </p>
+
+              {mejorOpciones.length > 0 && (
+                <div className="ed-options-grid">
+                  {mejorOpciones.map((op) => (
+                    <div key={op.dishId} className="ed-option-chip">
+                      <div>
+                        <div className="ed-option-name">{op.name}</div>
+                        {op.nota && <div className="ed-option-note">{op.nota}</div>}
+                      </div>
+                      {op.priceMXN !== undefined && <span className="ed-option-price">${op.priceMXN}</span>}
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <MapaCercano
                 matches={res.matches}
@@ -215,20 +238,32 @@ export default function HomePage() {
             </section>
           )}
 
-          {/* PANTALLA 2B: PARA CAMBIAR */}
+          {/* PANTALLA 2B: PARA CAMBIAR CON 3 OPCIONES */}
           {paraCambiarMatch && cambiarLugar && (
             <section className="ed-block">
               <p className="ed-kicker">Para cambiar</p>
               <h2 className="ed-h2">
-                Si hoy quieres variar:{' '}
-                <em>{cambiarPlatillo ? cambiarPlatillo.name : cambiarLugar.name}</em>
-                {cambiarPlatillo ? ` en ${cambiarLugar.name}` : ''}, {tiempoCaminando(cambiarKm)}.
+                Si hoy quieres variar: <em>{cambiarLugar.name}</em>, {tiempoCaminando(cambiarKm)}.
               </h2>
               <p className="ed-sub">
                 {paraCambiarMatch.reasons[0]?.replace(/^Para cambiar:\s*/i, '') ||
                   'Comparte tu base de gusto, pero te lleva por un giro distinto cerca de ti'}
                 .
               </p>
+
+              {cambiarOpciones.length > 0 && (
+                <div className="ed-options-grid">
+                  {cambiarOpciones.map((op) => (
+                    <div key={op.dishId} className="ed-option-chip">
+                      <div>
+                        <div className="ed-option-name">{op.name}</div>
+                        {op.nota && <div className="ed-option-note">{op.nota}</div>}
+                      </div>
+                      {op.priceMXN !== undefined && <span className="ed-option-price">${op.priceMXN}</span>}
+                    </div>
+                  ))}
+                </div>
+              )}
             </section>
           )}
 
@@ -240,7 +275,7 @@ export default function HomePage() {
                 En <em>{sinTi.name}</em>, {tiempoCaminando(sinTiKm)}, hoy no hay nada para ti.
               </h2>
               <p className="ed-sub" style={{ marginBottom: 26 }}>
-                Contigo ya son más vecinos que buscan algo {res.insight.comoTu.arquetipo} pasando de largo frente a su
+                Contigo se suma otro vecino que busca algo {res.insight.comoTu.arquetipo} y pasa de largo frente a su
                 puerta. Mira cómo cambia lo que recibe su cocina.
               </p>
 

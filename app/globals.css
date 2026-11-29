@@ -514,3 +514,50 @@ button {
   height: 13px;
   background: var(--chile);
 }
+
+/* Concrete Dish Choice Chips (match.opciones & cambio.ejemplos) */
+.ed-options-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ed-option-chip {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ed-option-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+
+.ed-option-note {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ed-option-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--chile);
+  white-space: nowrap;
+}
+
+.ed-action-step {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--chile);
+  background: var(--chile-tint);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.96rem;
+  color: var(--ink);
+}

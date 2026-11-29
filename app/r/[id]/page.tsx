@@ -70,7 +70,7 @@ function FichaRestauranteInner() {
     timerRef.current = window.setTimeout(() => {
       setFase('despues');
       timerRef.current = null;
-    }, 700);
+    }, 1050);
   }, [limpiarTimer]);
 
   useEffect(() => {
@@ -84,7 +84,7 @@ function FichaRestauranteInner() {
       if (!cancelado) setSesion(guardada);
 
       try {
-        if (guardada?.perfil) {
+        if (autoSumar && guardada?.perfil) {
           const r = await fetch(`/api/si/restaurante/${encodeURIComponent(id)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -103,11 +103,7 @@ function FichaRestauranteInner() {
             setRestaurante(data.restaurante);
             setAntes(data.antes);
             setDespues(data.despues);
-            if (autoSumar) {
-              dispararAnimacion();
-            } else {
-              setFase('despues');
-            }
+            dispararAnimacion();
           }
         } else {
           const r = await fetch(`/api/si/restaurante/${encodeURIComponent(id)}`);
@@ -214,21 +210,41 @@ function FichaRestauranteInner() {
     ? insightActivo.cambio.titulo
         .replace(/^Lanza una versión /i, 'Suma un plato con toque ')
         .replace(/\bbasada en\b/i, 'basado en')
-        .replace(/\s*(?:a\s*)?~\$\d+(?:[.,]\d+)?/g, '')
         .replace(/\.+$/, '')
     : '';
   const porqueCambio = insightActivo ? limpiarNumerosTecnicos(insightActivo.cambio.porque) : '';
   const platosCarta = (restaurante?.menu ?? []).slice(0, 2);
   const grupoDejado = insightActivo?.demandaNoAtendida[0];
 
-  const rankingClave = insightActivo
-    ? (() => {
-        const elegidos = ASPECTOS_CLAVE.map((asp) =>
-          insightActivo.zona.ranking.find((rk) => rk.aspect === asp),
-        ).filter((rk): rk is NonNullable<typeof rk> => !!rk);
-        return elegidos.length > 0 ? elegidos : insightActivo.zona.ranking.slice(0, 3);
-      })()
-    : [];
+  const rankingClave =
+    insightActivo && restaurante
+      ? (() => {
+          const conDatos = insightActivo.zona.ranking.filter(
+            (rk) => restaurante.value[rk.aspect] !== 2.5,
+          );
+          const elegidos = ASPECTOS_CLAVE.map((asp) =>
+            conDatos.find((rk) => rk.aspect === asp),
+          ).filter((rk): rk is NonNullable<typeof rk> => !!rk);
+          return elegidos.length > 0 ? elegidos : conDatos.slice(0, 3);
+        })()
+      : [];
+
+  const resumenZona = insightActivo
+    ? insightActivo.zona.competidores.length === 0
+      ? 'No hay otros lugares registrados en tu cuadra.'
+      : insightActivo.zona.competidores.length === 1
+        ? 'Compites con otro lugar a pocos pasos.'
+        : 'Compites con otros lugares a pocos pasos.'
+    : '';
+
+  const etiquetaPosicion = (posicion: number, de: number) =>
+    posicion === 1
+      ? 'Lideras tu cuadra'
+      : posicion <= Math.ceil(de / 3)
+        ? 'Entre los primeros de tu cuadra'
+        : posicion <= Math.ceil((de * 2) / 3)
+          ? 'A mitad de tu cuadra'
+          : 'Con margen frente a tus vecinos';
 
   return (
     <div className="ed-page">
@@ -246,7 +262,7 @@ function FichaRestauranteInner() {
           {lugaresTira.map((r) => (
             <Link
               key={r.id}
-              href={`/r/${r.id}${sesion?.perfil ? '?sumar=1' : ''}`}
+              href={`/r/${r.id}`}
               className={`ed-strip-link ${r.id === id ? 'activo' : ''}`}
             >
               {r.name}
@@ -333,9 +349,58 @@ function FichaRestauranteInner() {
 
           {/* BLOQUE 2: UN CAMBIO EN TU CARTA */}
           <section className="ed-block">
-            <p className="ed-kicker">Un cambio para tu cocina</p>
+            <p
+              className="ed-kicker"
+              style={
+                enDespues && antes && despues && antes.cambio.titulo !== despues.cambio.titulo
+                  ? { color: 'var(--chile)' }
+                  : undefined
+              }
+            >
+              {enDespues && antes && despues && antes.cambio.titulo !== despues.cambio.titulo
+                ? 'Un cambio para tu cocina · acaba de moverse con este +1'
+                : 'Un cambio para tu cocina'}
+            </p>
             <h2 className="ed-h2">{tituloCambio}.</h2>
             <p className="ed-sub">{porqueCambio}</p>
+            {insightActivo.cambio.significado && (
+              <p className="ed-sub" style={{ marginTop: 12 }}>
+                <strong style={{ color: 'var(--ink)' }}>Qué quiere decir ese sabor:</strong>{' '}
+                {insightActivo.cambio.significado.replace(/\.+$/, '')}.
+              </p>
+            )}
+            {insightActivo.cambio.ejemplos && insightActivo.cambio.ejemplos.length > 0 && (
+              <>
+                <p className="ed-kicker" style={{ marginTop: 20, marginBottom: 8 }}>
+                  Ejemplos que podrías hacer en tu cocina
+                </p>
+                <div className="ed-options-grid">
+                  {insightActivo.cambio.ejemplos.map((ej) => {
+                    const matchPrecio = ej.match(
+                      /^(.*?)\s*(?:·|-|\(|\ba\s+~?|~)?(\$\d+)(?:\))?$/,
+                    );
+                    const nombre = matchPrecio ? matchPrecio[1].trim() : ej;
+                    const precio = matchPrecio ? matchPrecio[2] : null;
+                    return (
+                      <div key={ej} className="ed-option-chip">
+                        <span className="ed-option-name">{nombre}</span>
+                        {precio && <span className="ed-option-price">{precio}</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+            {insightActivo.cambio.accion && (
+              <div className="ed-action-step">
+                <strong>Un paso esta semana:</strong> {insightActivo.cambio.accion}
+              </div>
+            )}
+            {enDespues && antes && despues && antes.cambio.titulo !== despues.cambio.titulo && (
+              <p className="ed-footnote" style={{ marginTop: 12, fontStyle: 'italic' }}>
+                Antes de este vecino: {antes.cambio.titulo.replace(/\.+$/, '')}.
+              </p>
+            )}
           </section>
 
           {/* BLOQUE 3: POR QUÉ VIENEN Y POR QUÉ SE VAN */}
@@ -355,9 +420,7 @@ function FichaRestauranteInner() {
                 ) : (
                   <p className="ed-quote">
                     {platosCarta.length > 0
-                      ? `Hoy vienen por ${platosCarta
-                          .map((d) => `${d.name}${d.priceMXN ? ` ($${d.priceMXN})` : ''}`)
-                          .join(' y ')}.`
+                      ? `Hoy vienen por ${platosCarta.map((d) => d.name).join(' y ')}.`
                       : `Tu cocina ${restaurante.cuisine} es tu carta de presentación.`}
                   </p>
                 )}
@@ -377,7 +440,7 @@ function FichaRestauranteInner() {
                 ) : (
                   <p className="ed-quote">
                     {grupoDejado
-                      ? `Sin quejas fuertes en reseñas, pero ${grupoDejado.personas} vecinos buscan algo ${grupoDejado.archetype} y pasan de largo.`
+                      ? `Sin quejas fuertes en reseñas, pero varios vecinos que buscan algo ${grupoDejado.archetype} pasan de largo.`
                       : 'Sin quejas recurrentes entre quienes te visitan.'}
                   </p>
                 )}
@@ -407,7 +470,7 @@ function FichaRestauranteInner() {
                         ))}
                       </div>
                       <p className="ed-sub" style={{ color: 'var(--ink)' }}>
-                        {d.personas} vecinos buscan algo {d.archetype}
+                        Vecinos que buscan algo {d.archetype}
                       </p>
                     </div>
                   );
@@ -419,6 +482,9 @@ function FichaRestauranteInner() {
           {/* BLOQUE 5: POSICIÓN VISUAL EN TU CUADRA */}
           <section className="ed-block">
             <p className="ed-kicker">En tu cuadra</p>
+            <p className="ed-sub" style={{ color: 'var(--ink)', marginBottom: 14 }}>
+              {resumenZona}
+            </p>
 
             {rankingClave.length > 0 && (
               <div>
@@ -432,7 +498,7 @@ function FichaRestauranteInner() {
                           {PALABRA_ASPECTO[rk.aspect]}
                         </span>{' '}
                         <span style={{ color: 'var(--muted)', fontSize: '0.92rem' }}>
-                          · {rk.posicion}º de {rk.de} en tu cuadra
+                          · {etiquetaPosicion(rk.posicion, rk.de)}
                         </span>
                       </div>
                       <div className="ed-pos-dots" aria-hidden="true">
@@ -451,7 +517,7 @@ function FichaRestauranteInner() {
 
             {insightActivo.zona.huecos.slice(0, 2).map((h) => (
               <p key={h.archetype} className="ed-sub" style={{ marginTop: 16 }}>
-                Nadie cerca atiende hoy a {h.personas} vecinos que buscan algo {h.archetype}.
+                Nadie en tu cuadra atiende hoy a quienes buscan algo {h.archetype}.
               </p>
             ))}
 

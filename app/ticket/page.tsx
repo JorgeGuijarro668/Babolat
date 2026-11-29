@@ -248,7 +248,7 @@ export default function TicketPaladarPage() {
                   }}
                 >
                   <p className="ed-kicker" style={{ marginBottom: 8 }}>
-                    Tu platillo hoy
+                    Para elegir hoy
                   </p>
                   <p
                     style={{
@@ -260,26 +260,27 @@ export default function TicketPaladarPage() {
                       color: 'var(--ink)',
                     }}
                   >
-                    {mejorPlatillo ? (
-                      <>
-                        <em style={{ fontStyle: 'italic', color: 'var(--chile)' }}>
-                          {mejorPlatillo.name}
-                        </em>{' '}
-                        en {mejorLugar.name}
-                      </>
-                    ) : (
-                      <em style={{ fontStyle: 'italic', color: 'var(--chile)' }}>
-                        {mejorLugar.name}
-                      </em>
-                    )}
+                    <em style={{ fontStyle: 'italic', color: 'var(--chile)' }}>
+                      {mejorLugar.name}
+                    </em>
                   </p>
                   <p
                     style={{
                       margin: '5px 0 0',
-                      fontSize: '0.84rem',
+                      fontSize: '0.86rem',
                       color: 'var(--muted)',
                     }}
                   >
+                    {(mejorMatch?.opciones && mejorMatch.opciones.length > 0
+                      ? mejorMatch.opciones.slice(0, 2).map((o) => o.name).join(' · ')
+                      : mejorPlatillo?.name) ? (
+                      <>
+                        {mejorMatch?.opciones && mejorMatch.opciones.length > 0
+                          ? mejorMatch.opciones.slice(0, 2).map((o) => o.name).join(' · ')
+                          : mejorPlatillo?.name}{' '}
+                        ·{' '}
+                      </>
+                    ) : null}
                     {tiempoCaminando(mejorDist)}
                   </p>
                 </div>

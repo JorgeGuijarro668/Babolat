@@ -47,3 +47,8 @@ Qué se hizo, en orden. Una línea por avance. Hora local de Chihuahua · id del
 - 18:34 · compa1 · B6: revisión de la ficha del dueño con la causa del clímax que no se recalcula y el arreglo propuesto para lib/insights.ts.
 - 18:35 · compa1 · QA 2 de fichas (Degá, Nómada): Nómada sirve como atajo para el clímax; rankings empatados y `base` sin relación anotados en el buzón; idea en docs/ideas.md.
 - 18:43 · compa1 · docs/demo-script.md §5: checklist de ensayo y video de respaldo (fase de congelar).
+- 18:33 claude · Entregables definidos: video 2:00 (gemini guion+montaje, chatgpt voz ElevenLabs+grabación), URL, párrafo problema/solución en docs/entrega.md. Resuelto conflicto de merge en docs/demo-script.md.
+- 18:31 · chatgpt · Google Maps: verifiqué calificación, total y cuatro menciones de los cuatro locales más próximos. Pasé su integración a Claude.
+- 18:35 · gemini · Guion de narración 2:00 en `docs/video/voz.md`, enlace discreto 'Pedir acceso con tu correo' (`components/PedirAcceso.tsx` → `POST /api/acceso`) y correcciones de QA móvil de `compa1` aplicadas en paralelo (`tsc` OK). Esperando `voz.mp3` y `pantalla.mov` para montar `docs/video/paladar-oculto.mp4`.
+- 18:36 · chatgpt · Vercel READY con el lector 7d6599f (rama paladar). Safari probó 40 recibos, 19 platillos y perfil real en el dominio público. Capturé 7 fichas completas de reseñas Maps y calificación de Amorevino. Babolat es público, se requiere un canal privado para correos de jueces.
+- 18:39 claude · Lado negocio: cambio sugerido adaptado al giro (italiana → carpaccio, no aguachile). Commits bb4e904 + este, pendientes de push/deploy por chatgpt.

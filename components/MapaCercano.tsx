@@ -147,28 +147,46 @@ export function MapaCercano({ matches, restaurantes, sinTiId }: Props) {
           {secundarios.map((m) => {
             const r = buscar(m.restaurantId);
             if (!r) return null;
-            const platillo = r.menu?.find((d) => d.id === m.recommendedDishId) ?? r.menu?.[0];
+            const opciones =
+              m.opciones && m.opciones.length > 0
+                ? m.opciones.slice(0, 3)
+                : (r.menu ?? []).slice(0, 3).map((d) => ({
+                    dishId: d.id,
+                    name: d.name,
+                    priceMXN: d.priceMXN,
+                    nota: d.cuisine,
+                  }));
             const km = distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, r.lat, r.lng);
 
             return (
-              <div key={r.id} className="ed-pick-item">
-                <div>
-                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.22rem' }}>
-                    {platillo ? (
-                      <>
-                        <em>{platillo.name}</em> en {r.name}
-                      </>
-                    ) : (
-                      r.name
-                    )}
-                  </div>
-                  <div style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: 2 }}>
-                    {tiempoCaminando(km)} ·{' '}
-                    <Link href={`/r/${r.id}?sumar=1`} style={{ textDecoration: 'underline' }}>
-                      ver cocina
-                    </Link>
+              <div key={r.id} style={{ display: 'grid', gap: 10 }}>
+                <div className="ed-pick-item">
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.28rem' }}>{r.name}</div>
+                    <div style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: 2 }}>
+                      {tiempoCaminando(km)} ·{' '}
+                      <Link href={`/r/${r.id}?sumar=1`} style={{ textDecoration: 'underline' }}>
+                        ver cocina
+                      </Link>
+                    </div>
                   </div>
                 </div>
+
+                {opciones.length > 0 && (
+                  <div className="ed-options-grid" style={{ marginTop: 2 }}>
+                    {opciones.map((op) => (
+                      <div key={op.dishId} className="ed-option-chip" style={{ padding: '10px 14px' }}>
+                        <div>
+                          <div className="ed-option-name" style={{ fontSize: '1rem' }}>
+                            {op.name}
+                          </div>
+                          {op.nota && <div className="ed-option-note">{op.nota}</div>}
+                        </div>
+                        {op.priceMXN !== undefined && <span className="ed-option-price">${op.priceMXN}</span>}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}

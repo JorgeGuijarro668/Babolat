@@ -15,6 +15,7 @@ export type PerfilConPaleta = TasteProfile & {
 
 export type MatchConTipo = Match & {
   tipo?: 'para-ti' | 'para-cambiar';
+  opciones?: { dishId: string; name: string; priceMXN?: number; nota: string }[];
 };
 
 export type AnalisisRespuesta = {
@@ -142,7 +143,7 @@ export function fraseHumanaPaladar(perfil: TasteProfile): string {
   );
   const d1 = PALABRA_IMPULSOR[driversOrden[0][0]];
   const d2 = PALABRA_IMPULSOR[driversOrden[1][0]];
-  return `Casi siempre vuelves a lo ${r1}, ${r2} y ${r3}. Cuando pides, pesan más ${d1} y ${d2}.`;
+  return `Casi siempre vuelves a lo ${r1}, ${r2} y ${r3}. Cuando pides, pesa más ${d1} y ${d2}.`;
 }
 
 export function limpiarCita(quote: string): string {
@@ -171,7 +172,21 @@ export function tiempoCaminando(km: number): string {
 
 export function limpiarNumerosTecnicos(texto: string): string {
   return texto
+    .replace(
+      /\b\d+\s+de\s+\d+\s+personas cerca son\s+[“"]([^”"\n]+)[”"]\s+y\s+/gi,
+      'Muchos vecinos de tu cuadra buscan algo $1 y ',
+    )
+    .replace(
+      /\b\d+\s+de\s+\d+\s+personas cerca son\s+([^.\n;]+?)\s+y\s+(?=nada\b|tu\b)/gi,
+      'Muchos vecinos de tu cuadra buscan algo $1 y ',
+    )
+    .replace(
+      /\b\d+\s+de\s+\d+\s+personas cerca son\s+[“"]?([^”".\n;]+)[”"]?/gi,
+      'Muchos vecinos de tu cuadra buscan algo $1',
+    )
+    .replace(/;\s*\d+\s+de ellas no tienen opción/gi, ', y varios no tienen ninguna opción')
     .replace(/nada en tu menú pasa de [0-9.]+\/5 en /gi, 'tu carta casi no tiene nada ')
     .replace(/en [0-9.]+ km a la redonda/gi, 'en toda tu cuadra')
+    .replace(/\s*(?:a\s*)?~?\$\d+(?:[.,]\d+)?/g, '')
     .trim();
 }
