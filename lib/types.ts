@@ -46,7 +46,8 @@ export type DecisionDrivers = {
 
 export type TasteProfile = {
   personId: string;
-  archetype: string; // nombre que pone la SI: "Cazador de ácidos"
+  archetype: string; // gusto dominante en palabras ("ácido y cítrico"). NO mostrar como etiqueta de la persona
+  paleta?: { eje: keyof FlavorVector; label: string; valor: number }[]; // su paleta de sabor, de mayor a menor
   flavor: FlavorVector; // promedio ponderado
   byCuisine: Record<string, { flavor: FlavorVector; deltaVsCuisine: Partial<FlavorVector>; count: number }>;
   drivers: DecisionDrivers;
@@ -78,6 +79,7 @@ export type Match = {
   score: number; // 0–100
   recommendedDishId?: string;
   reasons: string[]; // "tú decides por ácido y precio; aquí lo eligen por sabor"
+  tipo?: 'para-ti' | 'para-cambiar'; // para-cambiar = sal de tu rutina sin alejarte de tu gusto
 };
 
 // ---- Dos lados: comunidad e insights para restaurantes ----

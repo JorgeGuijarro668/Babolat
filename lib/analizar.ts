@@ -20,7 +20,7 @@ export function analizar(personId: string, dishes: Dish[]) {
   let insight;
   if (sinTi) {
     const antes = restaurantInsight(sinTi, comunidad, restaurantes);
-    const despues = restaurantInsight(sinTi, [...comunidad, yo], restaurantes);
+    const despues = restaurantInsight(sinTi, [...comunidad, yo], restaurantes, perfil.archetype);
     const cuenta = (i: typeof antes) => i.demandaNoAtendida.find((d) => d.archetype === perfil.archetype)?.personas ?? 0;
     insight = { restaurantId: sinTi.id, antes, despues, comoTu: { arquetipo: perfil.archetype, antes: cuenta(antes), despues: cuenta(despues) } };
   }

@@ -39,8 +39,9 @@ export function buildProfile(personId: string, dishes: Dish[], visits: Visit[] =
     flavor,
     byCuisine,
     drivers,
+    paleta: topAxes(flavor, 6).map((eje) => ({ eje, label: AXIS_LABEL[eje], valor: flavor[eje] })),
     insights: [
-      `${conRasgo} de ${dishes.length} platillos que pides son ${AXIS_LABEL[tops[0]]}s`,
+      `Casi todo lo que pides es ${AXIS_LABEL[tops[0]]}`,
       `Tu paladar: ${tops.map((a) => AXIS_LABEL[a]).join(', ')}`,
       fav ? `Tu cocina más repetida: ${fav} (${byCuisine[fav].count} de ${dishes.length})` : 'Sube más pedidos para afinar',
       `Decides primero por ${DL[driverTop[0][0]]}, luego por ${DL[driverTop[1][0]]}`,

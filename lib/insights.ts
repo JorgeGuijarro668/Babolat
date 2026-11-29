@@ -10,7 +10,8 @@ const RADIO_KM = 4;
 
 const ZONA_KM = 2.5; // la gente no cruza la ciudad: compites con quien está cerca
 
-export function restaurantInsight(r: Restaurant, comunidad: CommunityProfile[], todos: Restaurant[] = []): RestaurantInsight {
+// foco: gusto (nombre de grupo) de quien acaba de unirse. Si su grupo no está atendido, el cambio se calcula para ganarlo a él y a los que son como él.
+export function restaurantInsight(r: Restaurant, comunidad: CommunityProfile[], todos: Restaurant[] = [], foco?: string): RestaurantInsight {
   const competidores = todos
     .filter((x) => x.id !== r.id)
     .map((x) => ({ x, km: distanceKm(r.lat, r.lng, x.lat, x.lng) }))
@@ -47,7 +48,7 @@ export function restaurantInsight(r: Restaurant, comunidad: CommunityProfile[], 
   const precio = precios.length ? Math.round(precios[Math.floor(precios.length / 2)] / 10) * 10 : 150;
   const fortalezas = r.valueEvidence.filter((e) => e.positive !== false);
   const fugas = r.valueEvidence.filter((e) => e.positive === false);
-  const top = grupos[0];
+  const top = (foco && grupos.find((g) => g.a.nombre === foco)) || grupos[0];
 
   let cambio: RestaurantInsight['cambio'];
   if (top) {
@@ -55,10 +56,10 @@ export function restaurantInsight(r: Restaurant, comunidad: CommunityProfile[], 
     const eje = ejes[0];
     const etiqueta = ejes.map((e) => AXIS_LABEL[e]).join(' y ');
     cambio = {
-      titulo: top.base
-        ? `Lanza una versión ${etiqueta} basada en tu ${top.base.d.name}${top.base.d.priceMXN ? ` a ~$${top.base.d.priceMXN}` : ''}`
-        : `Agrega ${top.a.platilloIdeal} a ~$${precio}`,
-      porque: `${top.noAtendidos} de ${total} personas cerca son "${top.a.nombre}" y nada en tu menú pasa de ${maxAxis(eje)}/5 en ${AXIS_LABEL[eje]}${top.huecoZona ? `; ${top.huecoZona} de ellas no tienen opción en ${ZONA_KM} km a la redonda` : ''}. Referencia: ${top.a.platilloIdeal}.`,
+      titulo: top.base && top.base.s >= 0.7
+        ? `Haz una versión más ${etiqueta} de tu ${top.base.d.name}${top.base.d.priceMXN ? ` a ~$${top.base.d.priceMXN}` : ''}`
+        : `Suma a tu menú algo ${etiqueta}, como ${top.a.platilloIdeal}, a ~$${precio}`,
+      porque: `${top.noAtendidos} de ${total} personas cerca buscan algo ${top.a.nombre} y tu menú casi no tiene nada ${AXIS_LABEL[eje]}${top.huecoZona ? `; ${top.huecoZona} de ellas no tienen opción en ${ZONA_KM} km a la redonda` : ''}. Algo como ${top.a.platilloIdeal}.`,
       personasQueLoPiden: top.noAtendidos,
       porcentajeComunidad: pct(top.noAtendidos, total),
     };

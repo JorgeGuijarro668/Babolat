@@ -7,9 +7,9 @@ const DRIVER_TO_VALUE: Partial<Record<keyof DecisionDrivers, keyof RestaurantVal
 };
 
 // radioKm: hasta dónde se mueve esta persona normalmente. Más lejos casi no cuenta, aunque sea "el mejor".
-export function match(p: TasteProfile, rs: Restaurant[], at?: { lat: number; lng: number }, n = 3, radioKm = 3): Match[] {
+export function match(p: TasteProfile, rs: Restaurant[], at?: { lat: number; lng: number }, n = 3, radioKm = 2): Match[] {
   const topDriver = (Object.entries(p.drivers) as [keyof DecisionDrivers, number][]).sort((a, b) => b[1] - a[1])[0][0];
-  return rs
+  const todos = rs
     .map((r) => {
       const best = (r.menu ?? []).map((d) => ({ d, s: affinity(p.flavor, d.flavor) })).sort((a, b) => b.s - a.s)[0];
       const flavorFit = best ? best.s : affinity(p.flavor, r.flavor);
@@ -19,7 +19,7 @@ export function match(p: TasteProfile, rs: Restaurant[], at?: { lat: number; lng
       const km = at ? distanceKm(at.lat, at.lng, r.lat, r.lng) : undefined;
       const cerca = km === undefined ? 1 : Math.exp(-km / radioKm);
       const fit = 0.72 * flavorFit + 0.28 * Math.min(1, valueFit / 0.9);
-      const score = Math.round(100 * fit * (0.55 + 0.45 * cerca));
+      const score = Math.round(100 * fit * (0.5 + 0.5 * cerca));
 
       const shared = best ? topAxes(p.flavor, 4).filter((a) => best.d.flavor[a] >= 3.5).map((a) => AXIS_LABEL[a]) : [];
       const aspect = DRIVER_TO_VALUE[topDriver] ?? 'sabor';
@@ -36,10 +36,22 @@ export function match(p: TasteProfile, rs: Restaurant[], at?: { lat: number; lng
         const lider = [...vecinos].sort((a, b) => b.value[aspect] - a.value[aspect])[0]?.id === r.id && vecinos.length > 1;
         reasons.push(`A ${km.toFixed(1)} km${lider ? ` · el mejor en ${aspect} de ${vecinos.length} lugares de su zona` : ''}`);
       }
-      const m: Match = { personId: p.personId, restaurantId: r.id, score: Math.min(99, score), recommendedDishId: best?.d.id, reasons };
-      return m;
-    })
-    .filter((m) => !at || distanceKm(at.lat, at.lng, rs.find((r) => r.id === m.restaurantId)!.lat, rs.find((r) => r.id === m.restaurantId)!.lng) <= radioKm * 2.5)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, n);
+      const m: Match = { personId: p.personId, restaurantId: r.id, score: Math.min(99, score), recommendedDishId: best?.d.id, reasons, tipo: 'para-ti' };
+      return { m, flavorFit, km, best };
+    });
+  const cerca = (x: { km?: number }) => !at || (x.km ?? 0) <= radioKm * 3;
+  const paraTi = todos.filter(cerca).sort((a, b) => b.m.score - a.m.score).slice(0, n);
+  // Flexibilidad: un lugar cercano y bien valorado que comparte algo contigo pero NO es lo de siempre.
+  const cambio = todos
+    .filter((x) => cerca(x) && !paraTi.includes(x) && x.flavorFit >= 0.55 && x.flavorFit < 0.75)
+    .sort((a, b) => (b.m.score / (b.flavorFit || 1)) - (a.m.score / (a.flavorFit || 1)))[0];
+  if (cambio) {
+    const nuevo = cambio.best ? topAxes(cambio.best.d.flavor, 2).filter((a) => p.flavor[a] < 3).map((a) => AXIS_LABEL[a]) : [];
+    cambio.m.tipo = 'para-cambiar';
+    cambio.m.reasons = [
+      `Para cambiar: ${cambio.best ? `${cambio.best.d.name}` : 'algo distinto'}${nuevo.length ? `, más ${nuevo.join(' y ')} de lo que sueles pedir` : ''}`,
+      ...cambio.m.reasons.slice(1),
+    ];
+  }
+  return [...paraTi.map((x) => x.m), ...(cambio ? [cambio.m] : [])];
 }

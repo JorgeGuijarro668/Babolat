@@ -22,6 +22,6 @@ export async function POST(req: Request, { params }: Ctx) {
   return NextResponse.json({
     restaurante: r,
     antes: restaurantInsight(r, comunidad, getRestaurantes()),
-    despues: restaurantInsight(r, [...comunidad, toCommunity(perfil)], getRestaurantes()),
+    despues: restaurantInsight(r, [...comunidad, toCommunity(perfil)], getRestaurantes(), perfil.archetype),
   });
 }

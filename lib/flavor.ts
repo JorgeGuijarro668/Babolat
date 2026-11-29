@@ -5,7 +5,7 @@ export const AXES = ['dulce','salado','acido','amargo','umami','picante','crujie
 
 export const AXIS_LABEL: Record<keyof FlavorVector, string> = {
   dulce: 'dulce', salado: 'salado', acido: 'ácido', amargo: 'amargo', umami: 'umami', picante: 'picante',
-  crujiente: 'crujiente', cremoso: 'cremoso', pesado: 'pesado', temperatura: 'caliente', citrico: 'cítrico',
+  crujiente: 'crujiente', cremoso: 'cremoso', pesado: 'contundente', temperatura: 'caliente', citrico: 'cítrico',
   ahumado: 'ahumado', herbal: 'herbal', especiado: 'especiado', lacteo: 'lácteo',
 };
 
