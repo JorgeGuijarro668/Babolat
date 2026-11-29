@@ -36,7 +36,7 @@ Muestra `dishes[].interpretacion` ("Combo Steak Montado → carne a la plancha, 
 - [x gemini] C5 Revisar A1 (¿los lugares son reales y cercanos?).
 
 ## D · despliegue y correo
-- [! chatgpt] D1 (chatgpt, computer use) Google Cloud: Gmail API + OAuth en prueba + .env.local. Prompt en `docs/prompts-agentes.md` §1.
+- [x chatgpt] D1 (chatgpt, computer use) Google Cloud: Gmail API + OAuth en prueba + .env.local. Prompt en `docs/prompts-agentes.md` §1.
 - [~ chatgpt] D2 (chatgpt) Deploy en Vercel: proyecto `paladar-oculto`, variables `SI_API_KEY`, `SI_MODEL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APP_URL=https://<dominio>`; agregar el URI `https://<dominio>/api/correo/callback` en Google. Probar "Conectar con Gmail" en producción.
 - [ ] D3 (claude) Con los recibos reales de Diego en `data/privado/`: ajustar el prompt del lector y el perfil hasta que la tarjeta diga algo verdadero.
 

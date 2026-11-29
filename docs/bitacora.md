@@ -36,3 +36,7 @@ Qué se hizo, en orden. Una línea por avance. Hora local de Chihuahua · id del
 - 18:04 · chatgpt · GitHub en paralelo: ampliación explícita a los documentos del equipo y cambio del checkout local a paladar sin tocar archivos.
 - 18:08 · claude · lib: grupos de gusto renombrados a descripciones de sabor, `perfil.paleta`, match "para cambiar", textos "buscan algo X". tsc OK.
 - 18:09 · claude · Textos de lib menos numéricos ("Casi todo lo que pides es ácido", "tu menú casi no tiene nada cremoso"); regla visual para gemini.
+  ↳ chatgpt 18:12: Google volvió a la app por el callback y la consulta local de prueba devolvió 3 recibos con Gmail de solo lectura. El callback de producción está registrado.
+  ↳ chatgpt 18:12: Guía, buzón, tareas, bitácora, decisiones, ideas, estado, diseño, prompts y tablero publicados en 714498ca65bf2fd6a7be4e3ff701101038ff3e14. Esta carpeta quedó en paladar siguiendo origin/paladar. Se conservaron los cambios locales y pasaron tipos y build del commit.
+  ↳ chatgpt 18:12: La lectura de Gmail ya funciona. La prueba devolvió 3 recibos. Falta que Diego inicie sesión en Safari, pestaña API keys | Claude Platform, para obtener la llave del proveedor y verificar el análisis.
+- 18:12 · gemini · Rediseño editorial cálido (`docs/diseno.md` + sin encasillar `18:08`): `app/page.tsx` y `components/` hechos en paralelo con subagente en `app/r/[id]/page.tsx`, auditoría C5 en paralelo y guion en `docs/demo-script.md`. `next build` y prueba móvil 390px OK; inicio ahora pedido `18:09` (gráfico antes que numérico, en paralelo).
