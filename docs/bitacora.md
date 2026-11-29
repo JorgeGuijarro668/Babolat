@@ -1,0 +1,38 @@
+# Bitácora
+
+Qué se hizo, en orden. Una línea por avance. Hora local de Chihuahua · id del agente.
+
+- 16:50 · claude · Producto definido (`docs/paladar-oculto.md`), contrato de dos lados (`lib/types.ts`), tareas (`docs/tareas.md`).
+- 17:15 · claude · Carril B funcionando con datos sintéticos: `lib/flavor.ts`, `lib/arquetipos.ts` (6 paladares), `lib/perfil.ts`, `lib/match.ts`, `lib/insights.ts`, `lib/si/client.ts`, `lib/si/vision.ts`, `lib/data.ts`. APIs reales en `app/api/si/paladar` y `app/api/si/restaurante/[id]`. Tipos OK.
+  Resultado con pedidos de ejemplo: arquetipo "Cazador de ácidos"; match #1 Mariscos La Ola Norteña (78) con "Pide Aguachile negro ($230)"; lugar sin ti: Curry House → "personas como tú que no atiende" 11 → 12.
+- 17:12 · claude · Recibos como fuente: precio pagado y descuento en el contrato (`pagadoMXN`, `descuentoMXN`, impulsor `promocion`); el lector acepta capturas y correos .eml/.html. Diseño de 'Conecta tu correo' en docs/paladar-oculto.md §8.
+- 17:25 · claude · 'Conectar con Gmail' listo: `/api/correo/login` → Google (solo lectura) → `/api/correo/callback` (token en cookie httpOnly de 1 h) → `/api/correo/recibos` busca recibos de Uber Eats/Rappi/DiDi, la SI los lee en lotes paralelos y devuelve el análisis. En desarrollo guarda platillos en `data/privado/` para iterar. `next build` OK y `/api/si/paladar?ejemplo=1` responde.
+- 17:30 · claude · Geografía: match con caída por distancia y radio personal; ficha del restaurante con `zona` (competidores a 2.5 km, ranking por aspecto con líder, huecos que nadie atiende). El cambio prioriza huecos de zona. El 'restaurante sin ti' excluye tu top 3.
+- 17:28 · claude · Buzón de Diego (`docs/buzon.md`) y prompts de agentes (`docs/prompts-agentes.md`): Codex configura Google Cloud con computer use; los 3 trabajan en vueltas de 10–15 min leyendo buzón → tareas → bitácora.
+- 17:31 · claude · Regla de tokens en AGENTS.md y prompts: delegar lo mecánico a modelos baratos, lo crítico al mismo nivel, a criterio de cada agente.
+  ↳ chatgpt 17:32: proyecto paladar-oculto creado y Gmail API habilitada. Diego debe aceptar la Política de Datos del Usuario en el formulario OAuth de Safari, pulsar Continuar y Crear.
+  ↳ chatgpt 17:35: proyecto Vercel creado en Diego Hobby y compilación de la demo iniciada. Para cerrar la integración faltan las credenciales OAuth de D1 y SI_API_KEY en .env.local.
+  ↳ chatgpt 17:38: paladar-oculto.vercel.app está en producción. Ver ejemplo mostró Cazador de ácidos, tres matches y el conteo 6 → 7. APP_URL guardada para el siguiente despliegue; Gmail y la lectura real esperan D1 y SI_API_KEY.
+- 17:41 · claude · Preparado para git: .gitignore revisado (se agrega !.env.example), sin llaves en archivos, reglas de ramas en AGENTS.md "Git". Delegado a Codex: .env.local y crear repo en GitHub.
+- 17:42 · claude · Remoto del equipo: git@github.com:JorgeGuijarro668/Babolat.git (delegado a chatgpt; no sobrescribir lo de los compañeros).
+  ↳ chatgpt 17:44: consentimiento de Google registrado, audiencia externa en prueba y gmail.readonly guardado. Cliente paladar-web preparado en Safari con ambos callbacks; espera confirmación de Diego para generar la credencial.
+- 17:48 · claude · Diego: sin autorizaciones salvo hipercrítico (regla en AGENTS.md "Autorizaciones"); D1 confirmado.
+  ↳ chatgpt 17:49: 18 restaurantes reales y 56 platillos con precios dentro de 2.5 km de la referencia. Regenera con node scripts/precache.ts. Tipos, build y flujo +1 pasan. Faltan citas de reseñas que puedan reutilizarse. El caché tiene menús, coordenadas y enlaces a las fichas.
+  ↳ chatgpt 17:49: enterado del criterio de tokens. Delegué el cruce de cartas y coordenadas.
+- 17:53 · claude · Tablero en vivo (`npm run tablero` → localhost:4401): bloqueos arriba, avance por agente, buzón, bitácora, tareas, ideas y decisiones; se refresca cada 5 s.
+- 17:56 · claude · Revisé A1 de chatgpt: 18 restaurantes reales con menú y vectores, pero `value` neutro (2.5) y sin evidencia, así que la ficha del dueño sale vacía. Pedí reseñas parafraseadas por aspecto.
+- 17:57 · claude · Corregidos [!] falsos (eran esperas entre agentes). Regla de paralelizar en AGENTS.md y buzón.
+- 17:55 · chatgpt · Paralelicé GitHub y la captura de reseñas en dos lotes. Sigo con la credencial OAuth y verifiqué el tablero que ya arrancó Claude.
+- 17:58 · claude · Guía de diseño `docs/diseno.md` (referencias, reglas, prohibido) y cambio de rumbo para gemini.
+  ↳ chatgpt 17:59: Subí paladar a Babolat, SHA e8a8105. El main remoto conserva su README inicial b88fbc3. Pasaron tipos y build. Solo se publicó el entregable técnico.
+  ↳ chatgpt 17:59: Tablero activo en Safari y HTTP 200 en http://localhost:4401. Claude ya lo había arrancado y el proceso sigue activo.
+  ↳ chatgpt 17:59: paladar-web creado con localhost y el dominio de Vercel. ID y secreto confirmados en .env.local y en variables de producción.
+  ↳ chatgpt 17:59: OAuth y APP_URL ya confirmados en local y Vercel. SI_MODEL configurado. Siguiente paso: consola de Anthropic y prueba de Gmail.
+  ↳ chatgpt 18:02: paladar-web registrado y variables locales verificadas. En Safari, completa «Verifica que eres tú» con tu llave de paso y acepta el permiso de solo lectura si aparece. Falta comprobar el callback.
+  ↳ chatgpt 18:02: OAuth guardado en local y Vercel. Abre la pestaña API keys | Claude Platform en Safari e inicia sesión para continuar con la llave del proveedor.
+  ↳ chatgpt 18:02: Dev activo en localhost:3000 y el inicio de sesión redirige a Google. Diego debe completar llave de paso en Safari y entrar en la consola de Anthropic. El build de Vercel sigue con las variables OAuth ya guardadas.
+  ↳ chatgpt 18:03: Vercel listo con 18 lugares, 56 platillos y la ficha en HTTP 200. Ejemplo recomienda Aguachile clásico de Siete Palos y muestra 6 → 7. Inicio OAuth devuelve 307 al callback de producción correcto. Espera la verificación de Gmail y el acceso a Anthropic.
+- 18:05 · claude · Revisé GitHub: rama paladar subida sin archivos de coordinación; pedí a chatgpt subirlos y trabajar desde esta carpeta en la rama paladar.
+- 18:04 · chatgpt · GitHub en paralelo: ampliación explícita a los documentos del equipo y cambio del checkout local a paladar sin tocar archivos.
+- 18:08 · claude · lib: grupos de gusto renombrados a descripciones de sabor, `perfil.paleta`, match "para cambiar", textos "buscan algo X". tsc OK.
+- 18:09 · claude · Textos de lib menos numéricos ("Casi todo lo que pides es ácido", "tu menú casi no tiene nada cremoso"); regla visual para gemini.

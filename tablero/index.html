@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paladar Oculto · Tablero</title>
+<style>
+  :root { --bg:#faf7f2; --card:#fff; --ink:#1d1a16; --mute:#6f675d; --line:#e8e1d6; --accent:#c2410c; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; --run:#1d4ed8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14110e; --card:#1d1915; --ink:#f3ede4; --mute:#a59b8e; --line:#2e2822; --accent:#fb923c; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --run:#93c5fd; } }
+  * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif }
+  header { padding:20px 16px 8px; max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; justify-content:space-between }
+  h1 { margin:0; font-size:22px } h1 span { color:var(--accent) } .mute { color:var(--mute); font-size:13px }
+  main { max-width:1200px; margin:0 auto; padding:8px 16px 40px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)) }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; min-width:0 }
+  section h2 { margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute) }
+  .wide { grid-column:1/-1 }
+  .bloqueo { border-color:var(--bad); } .bloqueo h2 { color:var(--bad) }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:8px } li { overflow-wrap:anywhere }
+  .pill { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:99px; border:1px solid currentColor; margin-right:6px; vertical-align:1px }
+  .e-x{color:var(--ok)} .e-\~{color:var(--run)} .e-\!{color:var(--bad)} .e-_{color:var(--warn)} .e-r{color:var(--ok)}
+  .resp { margin:4px 0 0 14px; color:var(--mute); font-size:13px }
+  .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin:6px 0 4px } .bar i { display:block; height:100%; background:var(--ok) }
+  .lanes { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+  .lane b { display:block } .estado { white-space:pre-wrap }
+  .reloj { font-variant-numeric:tabular-nums; font-weight:600 }
+  a { color:var(--accent) }
+</style>
+</head>
+<body>
+<header>
+  <h1>Paladar <span>Oculto</span> · dónde vamos</h1>
+  <div class="mute">Congelar 18:35 · <span class="reloj" id="reloj"></span> · se actualiza solo cada 5 s · <a href="https://paladar-oculto.vercel.app" target="_blank">demo en Vercel</a></div>
+</header>
+<main>
+  <section class="wide bloqueo" id="bloqueos" hidden><h2>Te necesitan a ti</h2><ul id="lb"></ul></section>
+  <section class="wide"><h2>Resumen</h2><div class="estado" id="estado"></div><div class="lanes" id="lanes"></div></section>
+  <section><h2>Buzón · pedidos y respuestas</h2><ul id="buzon"></ul></section>
+  <section><h2>Bitácora · lo último que se hizo</h2><ul id="bitacora"></ul></section>
+  <section><h2>Tareas</h2><ul id="tareas"></ul></section>
+  <section><h2>Ideas para el demo</h2><ul id="ideas"></ul><p class="mute">Cualquier agente agrega ideas en docs/ideas.md.</p></section>
+  <section><h2>Decisiones recientes</h2><ul id="decisiones"></ul></section>
+</main>
+<script>
+const NOMBRE = { chatgpt: 'Codex', gemini: 'Antigravity', claude: 'Claude', todos: 'Todos' };
+const PILL = { 'x': 'hecho', '~': 'en curso', '!': 'bloqueado', ' ': 'nuevo', 'r': 'revisado' };
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const md = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const pill = (e) => `<span class="pill e-${e === ' ' ? '_' : e}">${PILL[e] || e}</span>`;
+const limpia = (l) => l.replace(/^\s*-\s*/, '');
+function tick() { document.getElementById('reloj').textContent = new Date().toLocaleTimeString('es-MX', { timeZone: 'America/Chihuahua', hour: '2-digit', minute: '2-digit' }) + ' Chihuahua'; }
+async function cargar() {
+  try {
+    const d = await (await fetch('/api', { cache: 'no-store' })).json();
+    const bloq = d.buzon.filter((b) => b.estado === '!');
+    document.getElementById('bloqueos').hidden = !bloq.length;
+    document.getElementById('lb').innerHTML = bloq.map((b) => `<li><b>${NOMBRE[b.destino] || b.destino}</b>: ${md(b.texto)}${b.respuestas.slice(-1).map((r) => `<div class="resp">↳ ${md(r.texto)}</div>`).join('')}</li>`).join('');
+    document.getElementById('estado').innerHTML = d.estado ? md(d.estado.replace(/^#.*\n/, '').trim()) : '';
+    const porAgente = ['chatgpt', 'gemini', 'claude'].map((a) => {
+      const mios = d.buzon.filter((b) => b.destino === a);
+      const hechos = mios.filter((b) => b.estado === 'x').length;
+      const curso = mios.find((b) => b.estado === '~');
+      return `<div class="lane"><b>${NOMBRE[a]}</b><div class="bar"><i style="width:${mios.length ? (100 * hechos) / mios.length : 0}%"></i></div><span class="mute">${hechos}/${mios.length} pedidos hechos${curso ? ' · ahora: ' + esc(curso.texto.slice(0, 70)) + '…' : ''}</span></div>`;
+    });
+    document.getElementById('lanes').innerHTML = porAgente.join('');
+    document.getElementById('buzon').innerHTML = [...d.buzon].reverse().map((b) => `<li>${pill(b.estado)}<span class="mute">${b.hora} → ${NOMBRE[b.destino] || b.destino}</span><br>${md(b.texto)}${b.respuestas.map((r) => `<div class="resp">↳ ${NOMBRE[r.quien] || r.quien} ${r.hora}: ${md(r.texto)}</div>`).join('')}</li>`).join('');
+    document.getElementById('bitacora').innerHTML = d.bitacora.map((l) => `<li>${md(limpia(l))}</li>`).join('');
+    document.getElementById('tareas').innerHTML = d.tareas.map((t) => `<li>${pill(t.estado)}<b>${t.id}</b> ${md(t.texto.slice(0, 140))}${t.quien ? ` <span class="mute">· ${NOMBRE[t.quien] || t.quien}</span>` : ''}</li>`).join('');
+    document.getElementById('ideas').innerHTML = d.ideas.map((l) => `<li>${md(limpia(l))}</li>`).join('') || '<li class="mute">Aún no hay ideas.</li>';
+    document.getElementById('decisiones').innerHTML = d.decisiones.map((l) => `<li>${md(limpia(l))}</li>`).join('');
+  } catch (e) { console.log(e); }
+}
+tick(); cargar(); setInterval(tick, 15000); setInterval(cargar, 5000);
+</script>
+</body>
+</html>
