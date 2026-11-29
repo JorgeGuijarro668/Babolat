@@ -2,16 +2,16 @@
 
 **Nombre del proyecto:** Paladar Oculto (equipo Babolat SI)
 
-**One-liner:** App que lee tus recibos de comida para decirte qué platillo pedir cerca de ti, y le dice a cada restaurante de tu calle qué cambiar para que gente como tú llegue.
+**One-liner:** App que lee tus recibos de comida para llevarte al platillo correcto en un lugar real cerca de ti, y le dice al restaurante chico de tu zona qué cambiar para que sus vecinos lleguen.
 
 **¿Qué problema resuelven?**
-Cuando tienes hambre terminas pidiendo lo mismo de siempre o caminando a un lugar que no va contigo. Tus recibos ya dicen qué disfrutas, pero nadie usa esa información a tu favor. Del otro lado, el restaurante chico no sabe quién lo busca ni por qué se va: esa demanda solo la ven las apps de delivery y las cadenas, y no se la dan.
+Cada día millones de personas piden comida a domicilio y dejan escrito en sus recibos qué les gusta de verdad, cuánto pagan y qué tanto dependen de las promociones. Esa información se queda encerrada en las apps de reparto. La persona sigue pidiendo lo mismo por inercia, y el restaurante chico de la esquina, que no tiene esos datos, cambia su menú a ciegas y pierde clientes sin saber por qué.
 
 **¿Cómo lo resuelven?**
-Conectas tu Gmail en solo lectura (solo recibos de Uber Eats, Rappi y DiDi Food) o subes capturas. La SI lee cada platillo, su precio y su promoción, y arma tu paleta de sabor sin ponerte etiquetas. Te propone un lugar real a pocos minutos caminando, 3 platillos para elegir y una opción para cambiar. Cada persona que se une suma a su zona: la ficha del dueño muestra por qué lo eligen, por qué lo dejan y un solo cambio, que se recalcula en vivo con tu +1.
+La persona conecta su Gmail en solo lectura. Con sus recibos reales (lugar, total pagado y descuento), la SI arma una paleta de sabor sin etiquetas y le propone un platillo concreto en un lugar real a pocos minutos caminando, más una opción "para cambiar". El restaurante paga por ver lo que hoy solo tienen las plataformas: por qué lo eligen, por qué lo dejan, cómo se compara con sus competidores en 2.5 km y un solo cambio en su menú, respaldado por cuántos vecinos lo buscan y nadie en su zona les ofrece. Cada persona que se une hace más precisa esa recomendación.
 
 **Descripción:**
-Paladar Oculto es una plataforma de dos lados en Chihuahua. Para la persona es gratis: lee recibos de comida (Gmail en solo lectura o capturas), descarta el original y guarda solo su paleta de sabor. Con eso recomienda un platillo concreto en un lugar real cercano, con el porqué y una opción para variar. Para el restaurante, que paga por suscripción, cruza esos gustos anónimos de su zona (solo grupos de 5 personas o más) con su menú y con reseñas públicas parafraseadas. Así sabe qué le pide su cuadra y qué nadie atiende. El momento clave: al unirte, el contador del restaurante sube +1 y su cambio sugerido se mueve hacia tu gusto frente a ti. Hecho con Next.js en Vercel, 18 restaurantes reales del centro de Chihuahua y la SI de Claude para leer recibos.
+Paladar Oculto saca de la pantalla la señal que dejan los recibos de comida y la lleva a la calle. La SI hace lo que nadie puede hacer a mano: leer miles de recibos, traducir cada pedido y cada lugar a una paleta de sabor, cruzar a cada persona con cada cocina de su zona y detectar en tiempo real la demanda que nadie atiende. Los dos lados se alimentan: cada persona que se une afina la recomendación del dueño, y cada cambio del dueño mejora lo que la persona encuentra cerca. La geografía importa: la gente come cerca y cada negocio compite en su zona. La SI no reemplaza al cocinero ni decide por la persona; convierte datos dispersos y privados en un paso concreto. A escala de ciudad, es un mapa vivo de demanda no atendida, para que el dinero se quede en el barrio.
 
 **Repo de GitHub:** https://github.com/JorgeGuijarro668/Babolat (rama `paladar`)
 
