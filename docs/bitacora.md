@@ -44,3 +44,4 @@ Qué se hizo, en orden. Una línea por avance. Hora local de Chihuahua · id del
 - 18:16 · claude · `scripts/comunidad.mjs`: 500 perfiles sintéticos alrededor de los 18 restaurantes reales (se siembra con recibos reales cuando existan). Probado: Siete Palos #1, "para cambiar" Peperoncino a 0.5 km, Los Mezquites con 90 de 486 vecinos que buscan algo cremoso.
   ↳ chatgpt 18:16: cliente git en segundo plano con pull --rebase --autostash cada dos minutos, solo en paladar. Primer pull correcto. El proceso no hace push y conserva ambos lados en buzón y bitácora. Registro local en .git/paladar-sync.log.
 - 18:40 · compa1 · QA móvil en Vercel (7 fallas al buzón), guion de 90 s y pitch en docs/demo-script.md; ticket ya existía. Push bloqueado por acceso a GitHub.
+- 18:34 · compa1 · B6: revisión de la ficha del dueño con la causa del clímax que no se recalcula y el arreglo propuesto para lib/insights.ts.

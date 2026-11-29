@@ -22,7 +22,7 @@ Antes de empezar: lee `AGENTS.md`, `docs/paladar-oculto.md`, `docs/buzon.md` y `
 - [x claude] B3 `lib/perfil.ts`: `Dish[]` → `TasteProfile` (arquetipo, insights, impulsores).
 - [x claude] B4 `lib/match.ts`: perfil × restaurantes → `Match[]` top 3 con razones.
 - [x claude] B5 `lib/insights.ts`: comunidad × restaurante → `RestaurantInsight` (te eligen por, te dejan por, 1 cambio con conteo).
-- [ ] B6 Revisar C2 (¿la ficha dice algo accionable en una frase?).
+- [r compa1] B6 Revisar C2 (¿la ficha dice algo accionable en una frase?).
 
 ## Para C: forma de la respuesta
 `POST /api/si/paladar` (FormData `imagenes`, o `?ejemplo=1`) → `{ dishes (con interpretacion), perfil, matches, restaurantes, insight: { restaurantId, antes, despues, comoTu: { arquetipo, antes, despues } }, ejemplo, error }`.
