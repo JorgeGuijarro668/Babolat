@@ -16,7 +16,7 @@ Piensa en lo último que pediste a domicilio. Esa comida ya dice lo que buscas, 
 | 0:40-0:55 | "Y esto es lo que te toca pedir: el aguachile clásico en Siete Palos. Va directo con lo ácido y cítrico que más disfrutas." | Se muestra el platillo, el lugar y el tiempo caminando; mini mapa con tres lugares. |
 | 0:55-1:05 | "¿Quieres algo distinto hoy? Abajo tienes Para cambiar: un fettuccine chipotle con camarón a 6 minutos, más cremoso de lo que sueles pedir." | Baja hasta "Para cambiar". Mostrar flexibilidad: nadie te encasilla. |
 | 1:05-1:15 | "Ahora cambiamos de lado. Toca el restaurante y mira lo que ve su dueño: por qué lo eligen, por qué lo dejan y un solo cambio." | Toca el restaurante; vista del dueño con tres bloques: te eligen por, te dejan por, un cambio. Íconos de personas: "vecinos que buscan algo ácido y cítrico". |
-| 1:15-1:25 | "Fíjate en este número. Acabas de unirte: este número acaba de subir en uno... y la recomendación se recalcula, frente a ti." | Clímax: el contador sube en 1 con animación sobria (en Los Mezquites, vecinos que buscan algo ácido y cítrico), sin confeti; el antes/después del cambio se actualiza. |
+| 1:15-1:25 | "Fíjate en este número. Acabas de unirte: este número acaba de subir en uno... y la recomendación se recalcula, frente a ti." | Clímax: el contador sube en 1 con animación sobria (en Il Fornaio, vecinos que buscan algo ácido y cítrico; el cambio salta de "herbal" a "ácido y cítrico"), sin confeti; el antes/después del cambio se actualiza. |
 | 1:25-1:30 | "Esto, en una ciudad: restaurantes chicos con datos de demanda que hoy solo tienen las apps, y un mapa de huecos por zona que dice qué falta y dónde. Gratis para ti; el restaurante es quien paga." | Pausa en la ficha del dueño; sin tocar nada. Cerrar mirando al jurado. |
 
 Notas de ritmo: si el juez tarda, recorta la frase de 0:00-0:10. El clímax (1:15-1:25) nunca se recorta. Prueba antes con el celular del juez, a ancho de teléfono.
@@ -44,11 +44,11 @@ Ruta exacta, a ancho de teléfono:
 1. `https://paladar-oculto.vercel.app` → "Ver un ejemplo". Debe aparecer "Te tira lo ácido y cítrico" y la paleta de círculos de colores.
 2. Baja hasta "Qué pedir hoy" (aguachile clásico en Siete Palos) y luego hasta "Para cambiar" (fettuccine en Peperoncino).
 3. "Ver la ficha de …" → vista del dueño con `?sumar=1`. El número grande debe subir en 1 con animación.
-4. Si el cambio de esa ficha no habla del mismo gusto que el ejemplo, abre `https://paladar-oculto.vercel.app/r/nomada-victoria?sumar=1`: ahí el cambio sugerido es "algo ácido y cítrico", el mismo gusto que se acaba de sumar. Es la mejor ficha para el clímax mientras no se arregle el recálculo.
+4. El ejemplo lleva a Il Fornaio (`/r/il-fornaio-mirador?sumar=1`): el número pasa a 6 y el cambio salta de "herbal" a "ácido y cítrico" con la etiqueta "acaba de moverse con este +1". Además tiene reseñas reales en "Te eligen por / Te dejan por".
 5. "Repetir +1" funciona como plan B del clímax.
 
 Antes de subir:
-- Abre las dos pestañas (ejemplo y ficha de Nómada) ya cargadas, para no esperar la red.
+- Usa una pestaña privada (evita la sesión guardada de antes) y deja cargados el ejemplo y la ficha de Il Fornaio, para no esperar la red.
 - Celular con brillo alto, sin notificaciones, rotación bloqueada.
 - Ensaya en voz alta con cronómetro: el clímax empieza a más tardar en 1:15.
 - Video de respaldo: graba la pantalla del celular recorriendo los pasos 1 a 4 (unos 60 s, sin audio) y déjalo abierto en la galería.
