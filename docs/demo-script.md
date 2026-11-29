@@ -37,3 +37,20 @@ Notas de ritmo: si el juez tarda, recorta la frase de 0:00-0:10. El clímax (1:1
 - **¿Cómo ganan dinero?** La persona entra gratis; el restaurante paga una suscripción mensual por su ficha y por alertas de tendencia de su zona.
 - **¿Y si la comunidad es muy chica?** Sembramos vecinos sintéticos marcados como tales alrededor de 18 lugares reales; la recomendación al dueño solo aparece con grupos de 5 o más, y cada persona que se une la mejora.
 - **¿Qué cambia afuera, de verdad?** Tú caminas a un lugar real y pides algo distinto; y esa cocina cambia un platillo, un precio o un horario con evidencia de sus vecinos.
+
+## 5. Ensayo (checklist de 5 minutos antes de subir)
+
+Ruta exacta, a ancho de teléfono:
+1. `https://paladar-oculto.vercel.app` → "Ver un ejemplo". Debe aparecer "Te tira lo ácido y cítrico" y la paleta de círculos de colores.
+2. Baja hasta "Qué pedir hoy" (aguachile clásico en Siete Palos) y luego hasta "Para cambiar" (fettuccine en Peperoncino).
+3. "Ver la ficha de …" → vista del dueño con `?sumar=1`. El número grande debe subir en 1 con animación.
+4. Si el cambio de esa ficha no habla del mismo gusto que el ejemplo, abre `https://paladar-oculto.vercel.app/r/nomada-victoria?sumar=1`: ahí el cambio sugerido es "algo ácido y cítrico", el mismo gusto que se acaba de sumar. Es la mejor ficha para el clímax mientras no se arregle el recálculo.
+5. "Repetir +1" funciona como plan B del clímax.
+
+Antes de subir:
+- Abre las dos pestañas (ejemplo y ficha de Nómada) ya cargadas, para no esperar la red.
+- Celular con brillo alto, sin notificaciones, rotación bloqueada.
+- Ensaya en voz alta con cronómetro: el clímax empieza a más tardar en 1:15.
+- Video de respaldo: graba la pantalla del celular recorriendo los pasos 1 a 4 (unos 60 s, sin audio) y déjalo abierto en la galería.
+
+No digas en el escenario: "vector", "score", "algoritmo", "insights", "eres un…". Di "tu paleta de sabor", "vecinos que buscan algo ácido".

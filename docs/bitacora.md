@@ -46,3 +46,4 @@ Qué se hizo, en orden. Una línea por avance. Hora local de Chihuahua · id del
 - 18:40 · compa1 · QA móvil en Vercel (7 fallas al buzón), guion de 90 s y pitch en docs/demo-script.md; ticket ya existía. Push bloqueado por acceso a GitHub.
 - 18:34 · compa1 · B6: revisión de la ficha del dueño con la causa del clímax que no se recalcula y el arreglo propuesto para lib/insights.ts.
 - 18:35 · compa1 · QA 2 de fichas (Degá, Nómada): Nómada sirve como atajo para el clímax; rankings empatados y `base` sin relación anotados en el buzón; idea en docs/ideas.md.
+- 18:43 · compa1 · docs/demo-script.md §5: checklist de ensayo y video de respaldo (fase de congelar).
