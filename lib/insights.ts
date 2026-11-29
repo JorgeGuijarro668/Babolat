@@ -8,7 +8,22 @@ import { nearestArquetipo } from './perfil';
 const COVERED = 0.8; // afinidad mínima para decir que el menú "atiende" a alguien
 const RADIO_KM = 4;
 
-const ZONA_KM = 2.5; // la gente no cruza la ciudad: compites con quien está cerca
+const ZONA_KM = 2.5;
+// Ejemplo de platillo según el giro del lugar: el cambio tiene que sonar posible en SU cocina.
+const IDEAL: Record<string, Record<string, string>> = {
+  italiana: { acidos: 'un carpaccio o crudo con limón', brasa: 'una pizza con carne a la leña', reconfort: 'una pasta cremosa al horno', fuego: 'una arrabbiata o pizza diavola', fresco: 'una ensalada con cítricos', dulce: 'un tiramisú o panna cotta' },
+  carnes: { acidos: 'un tiradito o ceviche de entrada', reconfort: 'un puré o papa rellena de guarnición', fuego: 'una salsa macha para los cortes', fresco: 'una ensalada fresca con limón', dulce: 'un postre de la casa' },
+  'cafetería': { acidos: 'una limonada o bebida cítrica', brasa: 'un sándwich con carne asada', reconfort: 'un chocolate caliente o pan relleno', fuego: 'un chilaquil o sándwich picante', fresco: 'un bowl de fruta o ensalada', dulce: 'un postre del día' },
+  desayunos: { acidos: 'unos chilaquiles verdes con limón', brasa: 'unos huevos con arrachera', fuego: 'unos huevos divorciados bien picosos', fresco: 'un bowl de fruta y yogur', dulce: 'unos hot cakes de la casa' },
+  hamburguesas: { acidos: 'una hamburguesa con pepinillos y salsa cítrica', reconfort: 'unas papas con queso', fuego: 'una hamburguesa con chiles toreados', fresco: 'una ensalada o wrap ligero', dulce: 'una malteada' },
+  japonesa: { acidos: 'un ceviche nikkei o tiradito', brasa: 'un yakitori o res a la plancha', reconfort: 'un ramen cremoso', fuego: 'un rollo o ramen picante', fresco: 'un poke ligero', dulce: 'un mochi o postre' },
+  mariscos: { brasa: 'un pescado zarandeado', reconfort: 'un caldo de mariscos', fuego: 'un aguachile negro bien picoso', dulce: 'un postre de la casa' },
+  mexicana: { acidos: 'un aguachile o tostada de ceviche', brasa: 'una arrachera al carbón', reconfort: 'unas enchiladas suizas', fuego: 'un plato con salsa macha', fresco: 'una ensalada de nopales', dulce: 'un flan o churros' },
+  tacos: { acidos: 'un taco de pescado con limón', reconfort: 'una gringa o quesadilla', fuego: 'una salsa de chile de árbol', fresco: 'un taco de nopal', dulce: 'un postre o agua dulce' },
+  montados: { acidos: 'un montado con salsa verde y limón', reconfort: 'un montado con queso fundido', fuego: 'un montado con chiltepín', fresco: 'un montado ligero de pollo', dulce: 'un postre de la casa' },
+};
+const ejemplo = (cocina: string, id: string, def: string) => IDEAL[cocina]?.[id] ?? def;
+ // la gente no cruza la ciudad: compites con quien está cerca
 
 // foco: gusto (nombre de grupo) de quien acaba de unirse. Si su grupo no está atendido, el cambio se calcula para ganarlo a él y a los que son como él.
 export function restaurantInsight(r: Restaurant, comunidad: CommunityProfile[], todos: Restaurant[] = [], foco?: string): RestaurantInsight {
@@ -58,8 +73,8 @@ export function restaurantInsight(r: Restaurant, comunidad: CommunityProfile[], 
     cambio = {
       titulo: top.base && top.base.s >= 0.7
         ? `Haz una versión más ${etiqueta} de tu ${top.base.d.name}${top.base.d.priceMXN ? ` a ~$${top.base.d.priceMXN}` : ''}`
-        : `Suma a tu menú algo ${etiqueta}, como ${top.a.platilloIdeal}, a ~$${precio}`,
-      porque: `${top.noAtendidos} de ${total} personas cerca buscan algo ${top.a.nombre} y tu menú casi no tiene nada ${AXIS_LABEL[eje]}${top.huecoZona ? `; ${top.huecoZona} de ellas no tienen opción en ${ZONA_KM} km a la redonda` : ''}. Algo como ${top.a.platilloIdeal}.`,
+        : `Suma a tu menú algo ${etiqueta}, como ${ejemplo(r.cuisine, top.a.id, top.a.platilloIdeal)}, a ~$${precio}`,
+      porque: `${top.noAtendidos} de ${total} personas cerca buscan algo ${top.a.nombre} y tu menú casi no tiene nada ${AXIS_LABEL[eje]}${top.huecoZona ? `; ${top.huecoZona} de ellas no tienen opción en ${ZONA_KM} km a la redonda` : ''}. Algo como ${ejemplo(r.cuisine, top.a.id, top.a.platilloIdeal)}.`,
       personasQueLoPiden: top.noAtendidos,
       porcentajeComunidad: pct(top.noAtendidos, total),
     };
