@@ -1,95 +1,73 @@
 'use client';
 
-import type { TasteProfile } from '@/lib/types';
-import { obtenerTresRasgos, obtenerImpulsoresTop } from './paladar-helpers';
+import type { FlavorVector } from '@/lib/types';
+import { COLOR_SABOR, PALABRA_SABOR, type PerfilConPaleta, fraseHumanaPaladar } from './paladar-helpers';
 
 type Props = {
-  perfil: TasteProfile;
-  totalPlatillos: number;
-  totalRecibos?: number;
-  esEjemplo?: boolean;
+  perfil: PerfilConPaleta;
 };
 
-export function TarjetaPaladar({ perfil, totalPlatillos, totalRecibos, esEjemplo }: Props) {
-  const rasgos = obtenerTresRasgos(perfil.flavor);
-  const impulsores = obtenerImpulsoresTop(perfil.drivers, 4);
-  const frasePrincipal = perfil.insights[0] ?? 'Tu historial revela un patrón claro de sabor.';
-  const restoInsights = perfil.insights.slice(1);
+const TEXTO_CLARO: Partial<Record<keyof FlavorVector, boolean>> = {
+  cremoso: false,
+  lacteo: false,
+  citrico: false,
+};
+
+export function TarjetaPaladar({ perfil }: Props) {
+  const paleta =
+    perfil.paleta && perfil.paleta.length > 0
+      ? perfil.paleta
+      : (['acido', 'citrico', 'picante', 'crujiente', 'umami', 'herbal'] as (keyof FlavorVector)[])
+          .map((eje) => ({ eje, label: PALABRA_SABOR[eje], valor: perfil.flavor[eje] }))
+          .sort((a, b) => b.valor - a.valor);
+
+  const maxVal = Math.max(1, ...paleta.map((p) => p.valor));
+  const primero = paleta[0]?.label ?? 'intenso';
+  const segundo = paleta[1]?.label ?? 'fresco';
+  const frase = fraseHumanaPaladar(perfil);
+  const usaPromos = perfil.drivers.promocion >= 0.1;
 
   return (
-    <article className="po-taste-card">
-      <div>
-        <div className="po-archetype-badge">
-          <span>● TARJETA DE PALADAR · LEÍDA POR LA SI</span>
-          {esEjemplo ? (
-            <span style={{ background: 'rgba(255,255,255,0.14)', padding: '2px 8px', borderRadius: 999, color: '#fff' }}>
-              DEMO
-            </span>
-          ) : null}
-        </div>
-        <h2 className="po-archetype-name">{perfil.archetype}</h2>
-        <div style={{ fontSize: '0.82rem', color: '#bfb4a8', marginTop: 6 }}>
-          Basado en {totalPlatillos} platillos analizados
-          {totalRecibos ? ` de ${totalRecibos} recibos verificados` : ''}
-        </div>
-      </div>
+    <article className="ed-card">
+      <p className="ed-kicker">Tu paleta de sabor</p>
+      <h2 className="ed-display" style={{ marginBottom: 10 }}>
+        Te tira lo <em>{primero}</em> y <em>{segundo}</em>.
+      </h2>
 
-      <div className="po-one-phrase">
-        <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.09em', color: '#f4b79f', fontWeight: 700, marginBottom: 4 }}>
-          La señal que no veías
-        </div>
-        “{frasePrincipal}.”
-      </div>
+      {/* Círculos orgánicos cuyo tamaño refleja cuánto repites cada nota, sin cifras */}
+      <div className="ed-bubbles" aria-label="Formas proporcionales de los sabores que más pides">
+        {paleta.map((item, idx) => {
+          const proporcion = Math.max(0.35, item.valor / maxVal);
+          const diametro = Math.round(62 + proporcion * 54);
+          const bg = COLOR_SABOR[item.eje] ?? '#C6843E';
+          const textoBlanco = TEXTO_CLARO[item.eje] !== false;
 
-      <div>
-        <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.09em', color: '#bfb4a8', fontWeight: 700, marginBottom: 10 }}>
-          Tus 3 rasgos dominantes (escala 0–5)
-        </div>
-        <div className="po-traits-row">
-          {rasgos.map((r) => (
-            <div key={r.key} className="po-trait-box">
-              <div className="po-trait-top">
-                <span className="po-trait-label">{r.label}</span>
-                <span className="po-trait-val">{r.valor.toFixed(1)}/5</span>
-              </div>
-              <div className="po-bar-track">
-                <div className="po-bar-fill" style={{ width: `${Math.min(100, Math.round((r.valor / 5) * 100))}%` }} />
-              </div>
+          return (
+            <div
+              key={item.eje}
+              className="ed-bubble"
+              style={{
+                width: diametro,
+                height: diametro,
+                background: bg,
+                color: textoBlanco ? '#FFFDFA' : '#191614',
+                fontSize: idx < 2 ? '0.95rem' : '0.82rem',
+              }}
+            >
+              {item.label}
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
-      <div>
-        <div style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.09em', color: '#bfb4a8', fontWeight: 700, marginBottom: 8 }}>
-          Qué decide realmente tu compra
-        </div>
-        <div className="po-drivers-wrap">
-          {impulsores.map((imp) => (
-            <span key={imp.key} className="po-driver-chip">
-              {imp.label} <strong>{imp.porcentaje}%</strong>
-            </span>
-          ))}
-        </div>
-      </div>
+      <p className="ed-sub" style={{ color: 'var(--ink)', fontSize: '1.06rem' }}>
+        {frase}
+        {usaPromos ? ' Sueles cazar buenas promociones cuando pides.' : ''}
+      </p>
 
-      {restoInsights.length > 0 && (
-        <ul className="po-insight-list">
-          {restoInsights.map((frase) => (
-            <li key={frase}>{frase}</li>
-          ))}
-        </ul>
-      )}
-
-      {perfil.painPoints && perfil.painPoints.length > 0 && (
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.12)', paddingTop: 12, display: 'grid', gap: 6 }}>
-          {perfil.painPoints.map((pp) => (
-            <div key={pp.titulo} style={{ fontSize: '0.85rem', color: '#f4b79f' }}>
-              <strong>{pp.titulo}:</strong> <span style={{ color: '#d8cfc5' }}>{pp.evidencia}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <p className="ed-footnote" style={{ marginTop: 20 }}>
+        Leímos tus recibos con SI y descartamos el original.
+      </p>
     </article>
   );
 }

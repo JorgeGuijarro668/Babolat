@@ -1,264 +1,192 @@
 'use client';
 
 import Link from 'next/link';
-import type { Match, Restaurant } from '@/lib/types';
-import { VENUE_COORD, distanciaKm } from './paladar-helpers';
+import type { Restaurant } from '@/lib/types';
+import { type MatchConTipo, VENUE_COORD, distanciaKm, tiempoCaminando } from './paladar-helpers';
 
 type Props = {
-  matches: Match[];
+  matches: MatchConTipo[];
   restaurantes: Restaurant[];
   sinTiId?: string;
-  seleccionadoId: string | null;
-  onSelect: (id: string) => void;
 };
 
-export function MapaCercano({ matches, restaurantes, sinTiId, seleccionadoId, onSelect }: Props) {
-  const buscarRest = (id: string) => restaurantes.find((r) => r.id === id);
+export function MapaCercano({ matches, restaurantes, sinTiId }: Props) {
+  const buscar = (id: string) => restaurantes.find((r) => r.id === id);
+  const paraTi = matches.filter((m) => m.tipo !== 'para-cambiar');
+  const secundarios = paraTi.slice(1, 3);
 
-  const puntos = matches
+  // Puntos para el mini mapa limpio de la cuadra (sin círculos de radar ni km)
+  const puntos = paraTi
+    .slice(0, 3)
     .map((m, idx) => {
-      const r = buscarRest(m.restaurantId);
+      const r = buscar(m.restaurantId);
       if (!r) return null;
-      const platillo = r.menu?.find((d) => d.id === m.recommendedDishId) ?? r.menu?.[0];
       return {
         id: r.id,
         nombre: r.name,
         lat: r.lat,
         lng: r.lng,
         km: distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, r.lat, r.lng),
-        tipo: 'match' as const,
-        orden: idx + 1,
-        score: m.score,
-        platillo: platillo?.name,
-        precio: platillo?.priceMXN,
+        principal: idx === 0,
+        esSinTi: false,
       };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
-  const sinTi = sinTiId ? buscarRest(sinTiId) : undefined;
-  const puntoSinTi = sinTi
-    ? {
-        id: sinTi.id,
-        nombre: sinTi.name,
-        lat: sinTi.lat,
-        lng: sinTi.lng,
-        km: distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, sinTi.lat, sinTi.lng),
-        tipo: 'hueco' as const,
-        orden: 0,
-        score: 0,
-        platillo: undefined,
-        precio: undefined,
-      }
-    : null;
+  const sinTi = sinTiId ? buscar(sinTiId) : undefined;
+  const todos = sinTi
+    ? [
+        ...puntos,
+        {
+          id: sinTi.id,
+          nombre: sinTi.name,
+          lat: sinTi.lat,
+          lng: sinTi.lng,
+          km: distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, sinTi.lat, sinTi.lng),
+          principal: false,
+          esSinTi: true,
+        },
+      ]
+    : puntos;
 
-  const todos = puntoSinTi ? [...puntos, puntoSinTi] : puntos;
-  const maxKm = Math.max(3.2, ...todos.map((p) => p.km * 1.18));
+  const maxKm = Math.max(2.2, ...todos.map((p) => p.km * 1.25));
+  const W = 540;
+  const H = 210;
+  const CX = W / 2;
+  const CY = H / 2;
 
-  // Proyección plana local centrada en VENUE_COORD sobre lienzo 360x360
-  const SIZE = 360;
-  const CENTER = SIZE / 2;
-  const RADIO_PX = 142;
-
-  function proyectar(lat: number, lng: number) {
+  const coords = todos.map((p) => {
     const cosLat = Math.cos((VENUE_COORD.lat * Math.PI) / 180);
-    const dxKm = (lng - VENUE_COORD.lng) * 111.32 * cosLat;
-    const dyKm = (lat - VENUE_COORD.lat) * 110.57;
-    const escala = RADIO_PX / maxKm;
+    const dx = (p.lng - VENUE_COORD.lng) * 111.32 * cosLat;
+    const dy = (p.lat - VENUE_COORD.lat) * 110.57;
     return {
-      x: Math.max(26, Math.min(SIZE - 26, CENTER + dxKm * escala)),
-      y: Math.max(26, Math.min(SIZE - 26, CENTER - dyKm * escala)),
+      ...p,
+      x: Math.max(48, Math.min(W - 48, CX + (dx / maxKm) * (W * 0.4))),
+      y: Math.max(28, Math.min(H - 28, CY - (dy / maxKm) * (H * 0.38))),
     };
+  });
+
+  // Evitar traslape de etiquetas/puntos cercanos
+  for (let it = 0; it < 16; it++) {
+    for (let i = 0; i < coords.length; i++) {
+      for (let j = i + 1; j < coords.length; j++) {
+        const dx = coords[j].x - coords[i].x;
+        const dy = coords[j].y - coords[i].y;
+        if (Math.abs(dx) < 82 && Math.abs(dy) < 26) {
+          const pushY = (26 - Math.abs(dy)) / 2 + 2;
+          const signoY = dy >= 0 ? 1 : -1;
+          coords[i].y = Math.max(30, Math.min(H - 26, coords[i].y - signoY * pushY));
+          coords[j].y = Math.max(30, Math.min(H - 26, coords[j].y + signoY * pushY));
+        }
+      }
+    }
   }
 
-  const anilloInteriorKm = Math.round((maxKm * 0.45) * 10) / 10;
-  const anilloExteriorKm = Math.round(maxKm * 0.9 * 10) / 10;
-
-  const activo = todos.find((p) => p.id === seleccionadoId) ?? puntos[0];
-
   return (
-    <div className="po-map-card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-        <div>
-          <div className="po-eyebrow" style={{ fontSize: '0.68rem' }}>
-            RADAR GEOGRÁFICO · CHIHUAHUA
-          </div>
-          <div style={{ fontWeight: 700, fontSize: '0.98rem', marginTop: 2 }}>
-            Tu radio real de decisión
-          </div>
-        </div>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
-          N ↑
-        </span>
-      </div>
+    <div>
+      {/* Mini mapa limpio de calles (sin cifras ni anillos técnicos) */}
+      <div className="ed-minimap">
+        <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
+          {/* Trazo sutil de cuadras */}
+          <line x1={30} y1={CY} x2={W - 30} y2={CY} stroke="#EBE4D8" strokeWidth="6" strokeLinecap="round" />
+          <line x1={CX} y1={18} x2={CX} y2={H - 18} stroke="#EBE4D8" strokeWidth="6" strokeLinecap="round" />
+          <line x1={CX - 120} y1={22} x2={CX + 90} y2={H - 22} stroke="#F1ECE2" strokeWidth="3" />
 
-      <div className="po-map-canvas">
-        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} style={{ width: '100%', height: '100%', display: 'block' }}>
-          {/* Ejes sutiles */}
-          <line x1={CENTER} y1={16} x2={CENTER} y2={SIZE - 16} stroke="#e3d8c8" strokeDasharray="3 4" />
-          <line x1={16} y1={CENTER} x2={SIZE - 16} y2={CENTER} stroke="#e3d8c8" strokeDasharray="3 4" />
+          {/* Línea suave hacia tu recomendación principal */}
+          {coords[0] && (
+            <line
+              x1={CX}
+              y1={CY}
+              x2={coords[0].x}
+              y2={coords[0].y}
+              stroke="#C8371D"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+            />
+          )}
 
-          {/* Anillos de distancia */}
-          <circle
-            cx={CENTER}
-            cy={CENTER}
-            r={RADIO_PX * 0.45}
-            fill="none"
-            stroke="#ded2c1"
-            strokeWidth="1"
-            strokeDasharray="4 4"
-          />
-          <text x={CENTER + 6} y={CENTER - RADIO_PX * 0.45 + 12} fill="#8b7e72" fontSize="9.5" fontFamily="monospace">
-            {anilloInteriorKm} km
-          </text>
-
-          <circle
-            cx={CENTER}
-            cy={CENTER}
-            r={RADIO_PX * 0.9}
-            fill="none"
-            stroke="#d6c8b4"
-            strokeWidth="1"
-          />
-          <text x={CENTER + 6} y={CENTER - RADIO_PX * 0.9 + 13} fill="#8b7e72" fontSize="9.5" fontFamily="monospace">
-            {anilloExteriorKm} km
-          </text>
-
-          {/* Líneas desde el usuario al lugar seleccionado */}
-          {activo && (() => {
-            const pos = proyectar(activo.lat, activo.lng);
-            return (
-              <line
-                x1={CENTER}
-                y1={CENTER}
-                x2={pos.x}
-                y2={pos.y}
-                stroke={activo.tipo === 'hueco' ? '#b4650e' : '#d94e28'}
-                strokeWidth="2"
-                strokeDasharray="4 3"
-                opacity="0.7"
-              />
-            );
-          })()}
-
-          {/* Punto central: Tú (Venue) */}
-          <circle cx={CENTER} cy={CENTER} r="14" fill="rgba(23, 20, 18, 0.09)" />
-          <circle cx={CENTER} cy={CENTER} r="5.5" fill="#171412" stroke="#ffffff" strokeWidth="2" />
-          <text
-            x={CENTER}
-            y={CENTER + 18}
-            textAnchor="middle"
-            fill="#171412"
-            fontSize="10"
-            fontWeight="700"
-          >
+          {/* Tú */}
+          <circle cx={CX} cy={CY} r="6" fill="#191614" />
+          <text x={CX} y={CY + 18} textAnchor="middle" fontSize="11" fill="#6E655D" fontFamily="sans-serif">
             Tú
           </text>
 
-          {/* Pines de restaurantes */}
-          {todos.map((p) => {
-            const pos = proyectar(p.lat, p.lng);
-            const esActivo = activo?.id === p.id;
-            const esHueco = p.tipo === 'hueco';
-            const fill = esHueco ? '#b4650e' : p.orden === 1 ? '#d94e28' : '#1d6b42';
-
-            return (
-              <g
-                key={p.id}
-                onClick={() => onSelect(p.id)}
-                style={{ cursor: 'pointer' }}
+          {/* Lugares cercanos */}
+          {coords.map((p) => (
+            <g key={p.id}>
+              <circle
+                cx={p.x}
+                cy={p.y}
+                r={p.principal ? 8 : 5.5}
+                fill={p.principal ? '#C8371D' : p.esSinTi ? 'none' : '#191614'}
+                stroke={p.esSinTi ? '#C8371D' : '#FFFDFA'}
+                strokeWidth="2"
+              />
+              <text
+                x={p.x}
+                y={p.y - 12}
+                textAnchor="middle"
+                fontSize={p.principal ? '12' : '10.5'}
+                fontWeight={p.principal ? '600' : '400'}
+                fill={p.principal ? '#C8371D' : '#191614'}
+                fontFamily="sans-serif"
               >
-                {esActivo && (
-                  <circle
-                    cx={pos.x}
-                    cy={pos.y}
-                    r="21"
-                    fill={esHueco ? 'rgba(180, 101, 14, 0.18)' : 'rgba(217, 78, 40, 0.18)'}
-                  />
-                )}
-                <circle
-                  cx={pos.x}
-                  cy={pos.y}
-                  r={esActivo ? 14 : 12}
-                  fill={fill}
-                  stroke="#ffffff"
-                  strokeWidth="2.5"
-                />
-                <text
-                  x={pos.x}
-                  y={pos.y + 3.5}
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontSize="10"
-                  fontWeight="800"
-                  fontFamily="monospace"
-                >
-                  {esHueco ? '+1' : `#${p.orden}`}
-                </text>
-              </g>
-            );
-          })}
+                {p.nombre.split(' ').slice(0, 2).join(' ')}
+              </text>
+            </g>
+          ))}
         </svg>
       </div>
 
-      {/* Leyenda rápida */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: '0.76rem', color: 'var(--ink-soft)' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-          <span style={{ width: 9, height: 9, borderRadius: 99, background: '#d94e28', display: 'inline-block' }} />
-          #1 Tu lugar hoy
-        </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-          <span style={{ width: 9, height: 9, borderRadius: 99, background: '#1d6b42', display: 'inline-block' }} />
-          #2–#3 Cercanos
-        </span>
-        {puntoSinTi && (
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            <span style={{ width: 9, height: 9, borderRadius: 99, background: '#b4650e', display: 'inline-block' }} />
-            +1 Hueco sin atenderte
-          </span>
-        )}
-      </div>
+      {secundarios.length > 0 && (
+        <div className="ed-picks">
+          <p className="ed-kicker" style={{ margin: 0 }}>
+            También en tu cuadra
+          </p>
 
-      {/* Detalle del pin seleccionado */}
-      {activo && (
-        <div
-          style={{
-            padding: '12px 14px',
-            borderRadius: 12,
-            background: activo.tipo === 'hueco' ? 'var(--amber-soft)' : 'var(--bg)',
-            border: '1px solid var(--line)',
-            display: 'grid',
-            gap: 6,
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-            <strong style={{ fontSize: '0.92rem' }}>{activo.nombre}</strong>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--ink-soft)' }}>
-              {activo.km.toFixed(1)} km
-            </span>
-          </div>
-          {activo.tipo === 'match' ? (
-            <div style={{ fontSize: '0.82rem', color: 'var(--ink-soft)' }}>
-              Match <strong>{activo.score}%</strong>
-              {activo.platillo ? ` · Pide ${activo.platillo}${activo.precio ? ` ($${activo.precio})` : ''}` : ''}
-            </div>
-          ) : (
-            <div style={{ fontSize: '0.82rem', color: 'var(--amber)' }}>
-              Está cerca de ti, pero hoy nada en su menú cubre tu paladar.
-            </div>
-          )}
-          <Link
-            href={`/r/${activo.id}?sumar=1`}
-            style={{
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              color: activo.tipo === 'hueco' ? 'var(--amber)' : 'var(--accent)',
-              marginTop: 2,
-            }}
-          >
-            Abrir vista del dueño (+1 en vivo) →
-          </Link>
+          {secundarios.map((m) => {
+            const r = buscar(m.restaurantId);
+            if (!r) return null;
+            const platillo = r.menu?.find((d) => d.id === m.recommendedDishId) ?? r.menu?.[0];
+            const km = distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, r.lat, r.lng);
+
+            return (
+              <div key={r.id} className="ed-pick-item">
+                <div>
+                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.22rem' }}>
+                    {platillo ? (
+                      <>
+                        <em>{platillo.name}</em> en {r.name}
+                      </>
+                    ) : (
+                      r.name
+                    )}
+                  </div>
+                  <div style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: 2 }}>
+                    {tiempoCaminando(km)} ·{' '}
+                    <Link href={`/r/${r.id}?sumar=1`} style={{ textDecoration: 'underline' }}>
+                      ver cocina
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
+
+      <p className="ed-footnote" style={{ marginTop: 14 }}>
+        Mapa con datos de{' '}
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noreferrer"
+          style={{ textDecoration: 'underline' }}
+        >
+          OpenStreetMap
+        </a>
+        .
+      </p>
     </div>
   );
 }
