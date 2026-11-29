@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 
-export function PedirAcceso() {
-  const [abierto, setAbierto] = useState(false);
+export function PedirAcceso({ compacto = false }: { compacto?: boolean }) {
+  const [abierto, setAbierto] = useState(!compacto);
   const [correo, setCorreo] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [respuesta, setRespuesta] = useState<{ texto: string; esError: boolean } | null>(null);
@@ -26,15 +26,18 @@ export function PedirAcceso() {
         error?: string;
       };
       if (!r.ok || data.error) {
-        setRespuesta({ texto: data.error ?? 'No pudimos registrar tu solicitud ahora.', esError: true });
+        setRespuesta({
+          texto: data.error ?? 'No pudimos registrar tu correo ahora.',
+          esError: true,
+        });
       } else if (data.yaEstaba) {
         setRespuesta({
-          texto: 'Ese correo ya está en la lista. Prueba conectar tu Gmail en un momento.',
+          texto: 'Ya estaba registrado. Te avisamos en ~2 min; luego toca Conectar con Gmail.',
           esError: false,
         });
       } else {
         setRespuesta({
-          texto: data.mensaje ?? 'Listo. En unos minutos podrás conectar tu Gmail.',
+          texto: 'Te avisamos en ~2 min; luego toca Conectar con Gmail.',
           esError: false,
         });
         setCorreo('');
@@ -49,7 +52,7 @@ export function PedirAcceso() {
   if (!abierto) {
     return (
       <button type="button" className="ed-link-muted" onClick={() => setAbierto(true)}>
-        Pedir acceso con tu correo
+        ¿No tienes acceso? Escribe tu correo
       </button>
     );
   }
@@ -58,31 +61,35 @@ export function PedirAcceso() {
     <form
       onSubmit={(e) => void enviar(e)}
       style={{
-        marginTop: 14,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 10,
-        maxWidth: 420,
+        display: 'grid',
+        gap: 8,
+        width: '100%',
       }}
     >
+      <label
+        htmlFor="pedir-acceso-correo"
+        style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--ink)' }}
+      >
+        ¿No tienes acceso? Escribe tu correo
+      </label>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <input
+          id="pedir-acceso-correo"
           type="email"
           required
           value={correo}
           onChange={(e) => setCorreo(e.target.value)}
           placeholder="tu.correo@gmail.com"
-          aria-label="Tu correo de Gmail"
           style={{
-            flex: '1 1 210px',
-            minHeight: 42,
-            padding: '9px 14px',
+            flex: '1 1 200px',
+            minHeight: 44,
+            padding: '10px 14px',
             borderRadius: 999,
             border: '1px solid var(--rule)',
-            background: 'var(--card)',
+            background: '#ffffff',
             color: 'var(--ink)',
             fontFamily: 'inherit',
-            fontSize: '0.92rem',
+            fontSize: '0.94rem',
             outline: 'none',
           }}
         />
@@ -90,14 +97,15 @@ export function PedirAcceso() {
           type="submit"
           disabled={enviando}
           style={{
-            minHeight: 42,
-            padding: '9px 18px',
+            minHeight: 44,
+            padding: '10px 18px',
             borderRadius: 999,
             border: '1px solid var(--ink)',
             background: 'var(--ink)',
             color: '#fffdfa',
             fontWeight: 600,
             fontSize: '0.9rem',
+            whiteSpace: 'nowrap',
           }}
         >
           {enviando ? 'Enviando…' : 'Pedir acceso'}

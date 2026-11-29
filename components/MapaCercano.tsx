@@ -1,8 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import type { Restaurant } from '@/lib/types';
-import { type MatchConTipo, VENUE_COORD, distanciaKm, tiempoCaminando } from './paladar-helpers';
+import { type MatchConTipo, VENUE_COORD, distanciaKm } from './paladar-helpers';
 
 type Props = {
   matches: MatchConTipo[];
@@ -13,9 +12,7 @@ type Props = {
 export function MapaCercano({ matches, restaurantes, sinTiId }: Props) {
   const buscar = (id: string) => restaurantes.find((r) => r.id === id);
   const paraTi = matches.filter((m) => m.tipo !== 'para-cambiar');
-  const secundarios = paraTi.slice(1, 3);
 
-  // Puntos para el mini mapa limpio de la cuadra (sin círculos de radar ni km)
   const puntos = paraTi
     .slice(0, 3)
     .map((m, idx) => {
@@ -51,7 +48,7 @@ export function MapaCercano({ matches, restaurantes, sinTiId }: Props) {
 
   const maxKm = Math.max(2.2, ...todos.map((p) => p.km * 1.25));
   const W = 540;
-  const H = 210;
+  const H = 200;
   const CX = W / 2;
   const CY = H / 2;
 
@@ -61,18 +58,17 @@ export function MapaCercano({ matches, restaurantes, sinTiId }: Props) {
     const dy = (p.lat - VENUE_COORD.lat) * 110.57;
     return {
       ...p,
-      x: Math.max(48, Math.min(W - 48, CX + (dx / maxKm) * (W * 0.4))),
-      y: Math.max(28, Math.min(H - 28, CY - (dy / maxKm) * (H * 0.38))),
+      x: Math.max(52, Math.min(W - 52, CX + (dx / maxKm) * (W * 0.4))),
+      y: Math.max(30, Math.min(H - 28, CY - (dy / maxKm) * (H * 0.38))),
     };
   });
 
-  // Evitar traslape de etiquetas/puntos cercanos
   for (let it = 0; it < 16; it++) {
     for (let i = 0; i < coords.length; i++) {
       for (let j = i + 1; j < coords.length; j++) {
         const dx = coords[j].x - coords[i].x;
         const dy = coords[j].y - coords[i].y;
-        if (Math.abs(dx) < 82 && Math.abs(dy) < 26) {
+        if (Math.abs(dx) < 86 && Math.abs(dy) < 26) {
           const pushY = (26 - Math.abs(dy)) / 2 + 2;
           const signoY = dy >= 0 ? 1 : -1;
           coords[i].y = Math.max(30, Math.min(H - 26, coords[i].y - signoY * pushY));
@@ -84,15 +80,12 @@ export function MapaCercano({ matches, restaurantes, sinTiId }: Props) {
 
   return (
     <div>
-      {/* Mini mapa limpio de calles (sin cifras ni anillos técnicos) */}
       <div className="ed-minimap">
         <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
-          {/* Trazo sutil de cuadras */}
           <line x1={30} y1={CY} x2={W - 30} y2={CY} stroke="#EBE4D8" strokeWidth="6" strokeLinecap="round" />
           <line x1={CX} y1={18} x2={CX} y2={H - 18} stroke="#EBE4D8" strokeWidth="6" strokeLinecap="round" />
           <line x1={CX - 120} y1={22} x2={CX + 90} y2={H - 22} stroke="#F1ECE2" strokeWidth="3" />
 
-          {/* Línea suave hacia tu recomendación principal */}
           {coords[0] && (
             <line
               x1={CX}
@@ -105,13 +98,11 @@ export function MapaCercano({ matches, restaurantes, sinTiId }: Props) {
             />
           )}
 
-          {/* Tú */}
           <circle cx={CX} cy={CY} r="6" fill="#191614" />
           <text x={CX} y={CY + 18} textAnchor="middle" fontSize="11" fill="#6E655D" fontFamily="sans-serif">
             Tú
           </text>
 
-          {/* Lugares cercanos */}
           {coords.map((p) => (
             <g key={p.id}>
               <circle
@@ -138,62 +129,7 @@ export function MapaCercano({ matches, restaurantes, sinTiId }: Props) {
         </svg>
       </div>
 
-      {secundarios.length > 0 && (
-        <div className="ed-picks">
-          <p className="ed-kicker" style={{ margin: 0 }}>
-            También en tu cuadra
-          </p>
-
-          {secundarios.map((m) => {
-            const r = buscar(m.restaurantId);
-            if (!r) return null;
-            const opciones =
-              m.opciones && m.opciones.length > 0
-                ? m.opciones.slice(0, 3)
-                : (r.menu ?? []).slice(0, 3).map((d) => ({
-                    dishId: d.id,
-                    name: d.name,
-                    priceMXN: d.priceMXN,
-                    nota: d.cuisine,
-                  }));
-            const km = distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, r.lat, r.lng);
-
-            return (
-              <div key={r.id} style={{ display: 'grid', gap: 10 }}>
-                <div className="ed-pick-item">
-                  <div>
-                    <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.28rem' }}>{r.name}</div>
-                    <div style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: 2 }}>
-                      {tiempoCaminando(km)} ·{' '}
-                      <Link href={`/r/${r.id}?sumar=1`} style={{ textDecoration: 'underline' }}>
-                        ver cocina
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {opciones.length > 0 && (
-                  <div className="ed-options-grid" style={{ marginTop: 2 }}>
-                    {opciones.map((op) => (
-                      <div key={op.dishId} className="ed-option-chip" style={{ padding: '10px 14px' }}>
-                        <div>
-                          <div className="ed-option-name" style={{ fontSize: '1rem' }}>
-                            {op.name}
-                          </div>
-                          {op.nota && <div className="ed-option-note">{op.nota}</div>}
-                        </div>
-                        {op.priceMXN !== undefined && <span className="ed-option-price">${op.priceMXN}</span>}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      <p className="ed-footnote" style={{ marginTop: 14 }}>
+      <p className="ed-footnote" style={{ marginTop: 10 }}>
         Mapa con datos de{' '}
         <a
           href="https://www.openstreetmap.org/copyright"

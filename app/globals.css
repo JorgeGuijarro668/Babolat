@@ -561,3 +561,86 @@ button {
   font-size: 0.96rem;
   color: var(--ink);
 }
+
+/* App-First Shell & Controls (18:44) */
+.ed-app-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(247, 243, 235, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  scrollbar-width: none;
+}
+
+.ed-app-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ed-app-tab {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.ed-app-tab.destacado {
+  background: var(--chile);
+  border-color: var(--chile);
+  color: #fffdfa;
+}
+
+.ed-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 13px 22px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  min-height: 48px;
+  width: 100%;
+  transition: background 0.15s ease;
+}
+
+.ed-btn-secondary:hover:not(:disabled) {
+  background: #efe9dd;
+}
+
+.ed-place-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 22px 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.ed-place-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ed-section-gap {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ed-section-gap:last-child {
+  border-bottom: none;
+}

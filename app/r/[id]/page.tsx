@@ -521,13 +521,16 @@ function FichaRestauranteInner() {
               </p>
             ))}
 
-            {insightActivo.zona.competidores.length > 0 && (
+            {insightActivo.zona.competidores.filter((c) => c.km <= 1.2).length > 0 && (
               <div className="ed-text-actions" style={{ marginTop: 22 }}>
-                {insightActivo.zona.competidores.slice(0, 4).map((c) => (
-                  <Link key={c.id} href={`/r/${c.id}?sumar=1`} className="ed-link-muted">
-                    {c.name} ({tiempoCaminando(c.km)})
-                  </Link>
-                ))}
+                {insightActivo.zona.competidores
+                  .filter((c) => c.km <= 1.2)
+                  .slice(0, 4)
+                  .map((c) => (
+                    <Link key={c.id} href={`/r/${c.id}?sumar=1`} className="ed-link-muted">
+                      {c.name} ({tiempoCaminando(c.km)})
+                    </Link>
+                  ))}
               </div>
             )}
 

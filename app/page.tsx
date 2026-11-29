@@ -20,6 +20,7 @@ import {
 export default function HomePage() {
   const [res, setRes] = useState<AnalisisRespuesta | null>(null);
   const [cargando, setCargando] = useState('');
+  const [mostrarInicio, setMostrarInicio] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -41,7 +42,10 @@ export default function HomePage() {
       const r = await fetch('/api/correo/recibos');
       const data = (await r.json()) as AnalisisRespuesta;
       setRes(data);
-      if (data.perfil) guardarSesionPaladar(data);
+      if (data.perfil) {
+        guardarSesionPaladar(data);
+        setMostrarInicio(false);
+      }
     } catch {
       setRes({
         dishes: [],
@@ -59,7 +63,7 @@ export default function HomePage() {
     const fd = new FormData();
     const lista = Array.from(files ?? []);
     lista.forEach((f) => fd.append('imagenes', f));
-    setCargando('Leyendo lo que sueles pedir…');
+    setCargando('Calculando tu paleta y opciones cercanas…');
     try {
       const r = await fetch(files && lista.length > 0 ? '/api/si/paladar' : '/api/si/paladar?ejemplo=1', {
         method: 'POST',
@@ -67,7 +71,10 @@ export default function HomePage() {
       });
       const data = (await r.json()) as AnalisisRespuesta;
       setRes(data);
-      if (data.perfil) guardarSesionPaladar(data);
+      if (data.perfil) {
+        guardarSesionPaladar(data);
+        setMostrarInicio(false);
+      }
     } catch {
       setRes({
         dishes: [],
@@ -83,20 +90,7 @@ export default function HomePage() {
 
   const buscarLugar = (id: string) => res?.restaurantes.find((r) => r.id === id);
   const paraTi = (res?.matches ?? []).filter((m) => m.tipo !== 'para-cambiar');
-  const mejorMatch = paraTi[0];
-  const mejorLugar = mejorMatch ? buscarLugar(mejorMatch.restaurantId) : undefined;
-  const mejorOpciones =
-    mejorMatch?.opciones && mejorMatch.opciones.length > 0
-      ? mejorMatch.opciones.slice(0, 3)
-      : (mejorLugar?.menu ?? []).slice(0, 3).map((d) => ({
-          dishId: d.id,
-          name: d.name,
-          priceMXN: d.priceMXN,
-          nota: d.cuisine,
-        }));
-  const mejorKm = mejorLugar
-    ? distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, mejorLugar.lat, mejorLugar.lng)
-    : 0;
+  const mejorLugar = paraTi[0] ? buscarLugar(paraTi[0].restaurantId) : undefined;
 
   const paraCambiarMatch = (res?.matches ?? []).find((m) => m.tipo === 'para-cambiar');
   const cambiarLugar = paraCambiarMatch ? buscarLugar(paraCambiarMatch.restaurantId) : undefined;
@@ -120,17 +114,29 @@ export default function HomePage() {
     ? `/r/${sinTi.id}?sumar=1`
     : mejorLugar
       ? `/r/${mejorLugar.id}?sumar=1`
-      : '/r/el-poeta-centro';
+      : '/r/la-casa-restaurante';
 
   const rasgos = res?.perfil ? tresRasgosHumanos(res.perfil.flavor) : [];
 
   return (
     <div className="ed-page">
-      <header className="ed-nav">
+      <header className="ed-nav" style={{ padding: '18px 0 14px' }}>
         <span className="ed-wordmark">Paladar Oculto</span>
-        <Link href={duenoHref} className="ed-nav-link">
-          Soy restaurante →
-        </Link>
+        <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+          {res?.perfil && (
+            <button
+              type="button"
+              className="ed-nav-link"
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+              onClick={() => setMostrarInicio((v) => !v)}
+            >
+              {mostrarInicio ? 'Cerrar entrada' : 'Cambiar recibos'}
+            </button>
+          )}
+          <Link href={duenoHref} className="ed-nav-link">
+            Soy restaurante →
+          </Link>
+        </div>
       </header>
 
       <input
@@ -142,146 +148,217 @@ export default function HomePage() {
         onChange={(e) => void subirArchivos(e.target.files)}
       />
 
-      {!res?.perfil && !cargando && (
-        <section className="ed-block">
-          <p className="ed-kicker">Chihuahua</p>
-          <h1 className="ed-display">
-            Come mejor en tu <em>propia cuadra</em>.
-          </h1>
-          <p className="ed-sub" style={{ marginBottom: 28 }}>
-            Tus recibos de comida ya dicen qué disfrutas de verdad. Te sugerimos qué platillo pedir hoy cerca de ti, y
-            a las cocinas de tu calle qué les falta.
-          </p>
+      {/* PRIMER PANTALLAZO TIPO APP DIRECTA: un paso claro, cero texto de marketing */}
+      {(!res?.perfil || mostrarInicio) && !cargando && (
+        <section style={{ padding: '22px 0' }}>
+          <div className="ed-card" style={{ display: 'grid', gap: 20, padding: '24px 20px' }}>
+            <div style={{ display: 'grid', gap: 8 }}>
+              <a href="/api/correo/login" className="ed-btn-primary" style={{ width: '100%' }}>
+                1. Conecta tu Gmail (solo lectura)
+              </a>
+              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--muted)', textAlign: 'center' }}>
+                Lee solo recibos de Uber Eats, Rappi y DiDi. Nada se guarda.
+              </p>
+            </div>
 
-          <div>
-            <a href="/api/correo/login" className="ed-btn-primary">
-              Conectar mi Gmail
-            </a>
+            <div style={{ borderTop: '1px solid var(--rule)', paddingTop: 16, display: 'grid', gap: 12 }}>
+              <button
+                type="button"
+                className="ed-btn-secondary"
+                onClick={() => void subirArchivos(null)}
+              >
+                Probar con un ejemplo
+              </button>
+
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="ed-link-muted"
+                  onClick={() => inputRef.current?.click()}
+                >
+                  Subir recibos (.eml o capturas)
+                </button>
+                <PedirAcceso compacto />
+              </div>
+            </div>
           </div>
-
-          <div className="ed-text-actions">
-            <PedirAcceso />
-            <button type="button" className="ed-link-btn" onClick={() => inputRef.current?.click()}>
-              Subir capturas o recibos
-            </button>
-            <button type="button" className="ed-link-muted" onClick={() => void subirArchivos(null)}>
-              Ver un ejemplo
-            </button>
-          </div>
-
-          <p className="ed-footnote">
-            Solo lectura sobre recibos de Uber Eats, Rappi y DiDi Food. Nunca guardamos tus correos ni tus fotos.
-          </p>
         </section>
       )}
 
       {cargando && <div className="ed-loading">{cargando}</div>}
 
       {res?.error && (
-        <p style={{ color: 'var(--chile)', padding: '20px 0', margin: 0, fontWeight: 600 }}>{res.error}</p>
+        <p style={{ color: 'var(--chile)', padding: '16px 0', margin: 0, fontWeight: 600 }}>{res.error}</p>
       )}
 
+      {/* SECCIONES TIPO APP TRAS LEER */}
       {res?.perfil && !cargando && (
         <main>
-          {/* PANTALLA 1: PALETA GRÁFICA DE SABOR */}
-          <section className="ed-block">
+          <nav className="ed-app-tabs" aria-label="Secciones de tu paladar">
+            <a href="#paleta" className="ed-app-tab">
+              Tu paleta
+            </a>
+            <a href="#cerca" className="ed-app-tab">
+              Cerca de ti
+            </a>
+            {paraCambiarMatch && (
+              <a href="#cambiar" className="ed-app-tab">
+                Para cambiar
+              </a>
+            )}
+            {sinTi && (
+              <Link href={`/r/${sinTi.id}?sumar=1`} className="ed-app-tab destacado">
+                Lo que mueves afuera →
+              </Link>
+            )}
+          </nav>
+
+          {/* SECCIÓN 1: TU PALETA */}
+          <section id="paleta" className="ed-section-gap">
             <TarjetaPaladar perfil={res.perfil} />
             <ReciboLectura dishes={res.dishes} />
-
-            <div className="ed-text-actions" style={{ marginTop: 22 }}>
+            <div className="ed-text-actions" style={{ marginTop: 16 }}>
               <Link href="/ticket" className="ed-link-btn">
-                Abrir mi ticket para compartir →
+                Ver ticket para compartir →
               </Link>
-              <a href="/api/correo/login" className="ed-link-muted">
-                Conectar mi Gmail
-              </a>
-              <PedirAcceso />
-              <button type="button" className="ed-link-muted" onClick={() => inputRef.current?.click()}>
-                Subir otros recibos
-              </button>
             </div>
           </section>
 
-          {/* PANTALLA 2: LUGAR PRINCIPAL CON 3 OPCIONES + MINI MAPA */}
-          {mejorLugar && (
-            <section className="ed-block">
-              <p className="ed-kicker">Tu mejor lugar cerca hoy</p>
-              <h2 className="ed-display">
-                <em>{mejorLugar.name}</em>, {tiempoCaminando(mejorKm)}.
-              </h2>
+          {/* SECCIÓN 2: CERCA DE TI (con 3 opciones por lugar) */}
+          <section id="cerca" className="ed-section-gap">
+            <p className="ed-kicker">Cerca de ti · 3 opciones por lugar</p>
 
-              <p className="ed-sub" style={{ color: 'var(--ink)' }}>
-                {mejorMatch?.reasons[1]?.includes(':')
-                  ? `${limpiarCita(mejorMatch.reasons[1])}.`
-                  : `Va directo con lo ${rasgos.slice(0, 2).join(' y ')} que más disfrutas.`}
-              </p>
+            <div style={{ display: 'grid', gap: 16 }}>
+              {paraTi.slice(0, 3).map((m, idx) => {
+                const r = buscarLugar(m.restaurantId);
+                if (!r) return null;
+                const km = distanciaKm(VENUE_COORD.lat, VENUE_COORD.lng, r.lat, r.lng);
+                const opciones =
+                  m.opciones && m.opciones.length > 0
+                    ? m.opciones.slice(0, 3)
+                    : (r.menu ?? []).slice(0, 3).map((d) => ({
+                        dishId: d.id,
+                        name: d.name,
+                        priceMXN: d.priceMXN,
+                        nota: d.cuisine,
+                      }));
 
-              {mejorOpciones.length > 0 && (
-                <div className="ed-options-grid">
-                  {mejorOpciones.map((op) => (
-                    <div key={op.dishId} className="ed-option-chip">
+                return (
+                  <article key={r.id} className="ed-place-card">
+                    <div className="ed-place-head">
                       <div>
-                        <div className="ed-option-name">{op.name}</div>
-                        {op.nota && <div className="ed-option-note">{op.nota}</div>}
+                        <h2
+                          style={{
+                            margin: 0,
+                            fontFamily: 'var(--font-serif)',
+                            fontSize: idx === 0 ? '1.65rem' : '1.35rem',
+                            fontWeight: 400,
+                            lineHeight: 1.15,
+                          }}
+                        >
+                          {idx === 0 ? <em>{r.name}</em> : r.name}
+                        </h2>
+                        <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: 'var(--muted)' }}>
+                          {tiempoCaminando(km)} ·{' '}
+                          {m.reasons[1]?.includes(':')
+                            ? limpiarCita(m.reasons[1])
+                            : `afín a lo ${rasgos.slice(0, 2).join(' y ')}`}
+                        </p>
                       </div>
-                      {op.priceMXN !== undefined && <span className="ed-option-price">${op.priceMXN}</span>}
+
+                      <Link href={`/r/${r.id}`} className="ed-link-muted" style={{ fontSize: '0.84rem' }}>
+                        Ficha dueño →
+                      </Link>
                     </div>
-                  ))}
-                </div>
-              )}
 
-              <MapaCercano
-                matches={res.matches}
-                restaurantes={res.restaurantes}
-                sinTiId={res.insight?.restaurantId}
-              />
-            </section>
-          )}
+                    {opciones.length > 0 && (
+                      <div className="ed-options-grid" style={{ marginTop: 2 }}>
+                        {opciones.map((op) => (
+                          <div key={op.dishId} className="ed-option-chip">
+                            <div>
+                              <div className="ed-option-name">{op.name}</div>
+                              {op.nota && <div className="ed-option-note">{op.nota}</div>}
+                            </div>
+                            {op.priceMXN !== undefined && (
+                              <span className="ed-option-price">${op.priceMXN}</span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
 
-          {/* PANTALLA 2B: PARA CAMBIAR CON 3 OPCIONES */}
+            <MapaCercano
+              matches={res.matches}
+              restaurantes={res.restaurantes}
+              sinTiId={res.insight?.restaurantId}
+            />
+          </section>
+
+          {/* SECCIÓN 3: PARA CAMBIAR */}
           {paraCambiarMatch && cambiarLugar && (
-            <section className="ed-block">
+            <section id="cambiar" className="ed-section-gap">
               <p className="ed-kicker">Para cambiar</p>
-              <h2 className="ed-h2">
-                Si hoy quieres variar: <em>{cambiarLugar.name}</em>, {tiempoCaminando(cambiarKm)}.
-              </h2>
-              <p className="ed-sub">
-                {paraCambiarMatch.reasons[0]?.replace(/^Para cambiar:\s*/i, '') ||
-                  'Comparte tu base de gusto, pero te lleva por un giro distinto cerca de ti'}
-                .
-              </p>
-
-              {cambiarOpciones.length > 0 && (
-                <div className="ed-options-grid">
-                  {cambiarOpciones.map((op) => (
-                    <div key={op.dishId} className="ed-option-chip">
-                      <div>
-                        <div className="ed-option-name">{op.name}</div>
-                        {op.nota && <div className="ed-option-note">{op.nota}</div>}
-                      </div>
-                      {op.priceMXN !== undefined && <span className="ed-option-price">${op.priceMXN}</span>}
-                    </div>
-                  ))}
+              <article className="ed-place-card">
+                <div className="ed-place-head">
+                  <div>
+                    <h2
+                      style={{
+                        margin: 0,
+                        fontFamily: 'var(--font-serif)',
+                        fontSize: '1.45rem',
+                        fontWeight: 400,
+                      }}
+                    >
+                      <em>{cambiarLugar.name}</em>
+                    </h2>
+                    <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: 'var(--muted)' }}>
+                      {tiempoCaminando(cambiarKm)} ·{' '}
+                      {paraCambiarMatch.reasons[0]?.replace(/^Para cambiar:\s*/i, '') ||
+                        'sal de rutina cerca de ti'}
+                    </p>
+                  </div>
+                  <Link href={`/r/${cambiarLugar.id}`} className="ed-link-muted" style={{ fontSize: '0.84rem' }}>
+                    Ficha dueño →
+                  </Link>
                 </div>
-              )}
+
+                {cambiarOpciones.length > 0 && (
+                  <div className="ed-options-grid" style={{ marginTop: 2 }}>
+                    {cambiarOpciones.map((op) => (
+                      <div key={op.dishId} className="ed-option-chip">
+                        <div>
+                          <div className="ed-option-name">{op.name}</div>
+                          {op.nota && <div className="ed-option-note">{op.nota}</div>}
+                        </div>
+                        {op.priceMXN !== undefined && <span className="ed-option-price">${op.priceMXN}</span>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </article>
             </section>
           )}
 
-          {/* PANTALLA 3: LO QUE MUEVES EN LA CALLE */}
+          {/* SECCIÓN 4: LO QUE MUEVES AFUERA */}
           {res.insight && sinTi && (
-            <section className="ed-block">
-              <p className="ed-kicker">Lo que tu gusto mueve afuera</p>
-              <h2 className="ed-h2">
-                En <em>{sinTi.name}</em>, {tiempoCaminando(sinTiKm)}, hoy no hay nada para ti.
-              </h2>
-              <p className="ed-sub" style={{ marginBottom: 26 }}>
-                Contigo se suma otro vecino que busca algo {res.insight.comoTu.arquetipo} y pasa de largo frente a su
-                puerta. Mira cómo cambia lo que recibe su cocina.
-              </p>
-
-              <Link href={`/r/${sinTi.id}?sumar=1`} className="ed-btn-primary">
-                Ver la ficha de {sinTi.name} →
-              </Link>
+            <section id="afuera" className="ed-section-gap">
+              <p className="ed-kicker">Lo que mueves afuera</p>
+              <article className="ed-place-card">
+                <h2 className="ed-h2" style={{ margin: 0 }}>
+                  En <em>{sinTi.name}</em> ({tiempoCaminando(sinTiKm)}) hoy no hay nada para ti.
+                </h2>
+                <p className="ed-sub">
+                  Contigo se suma otro vecino que busca algo {res.insight.comoTu.arquetipo}. Toca para ver cómo cambia
+                  la recomendación al dueño en vivo.
+                </p>
+                <Link href={`/r/${sinTi.id}?sumar=1`} className="ed-btn-primary" style={{ width: '100%' }}>
+                  Lo que mueves afuera: abrir {sinTi.name} (+1) →
+                </Link>
+              </article>
             </section>
           )}
         </main>

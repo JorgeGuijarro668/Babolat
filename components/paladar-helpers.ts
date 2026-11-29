@@ -36,7 +36,7 @@ export type AnalisisRespuesta = {
 
 export const VENUE_COORD = { lat: 28.6353, lng: -106.0889 };
 
-const STORAGE_KEY = 'paladar_oculto_sesion_v1';
+const STORAGE_KEY = 'paladar_oculto_sesion_v3';
 
 export function guardarSesionPaladar(data: AnalisisRespuesta) {
   if (typeof window === 'undefined') return;
@@ -176,6 +176,7 @@ export function limpiarNumerosTecnicos(texto: string): string {
       /\b\d+\s+de\s+\d+\s+personas cerca son\s+[“"]([^”"\n]+)[”"]\s+y\s+/gi,
       'Muchos vecinos de tu cuadra buscan algo $1 y ',
     )
+    .replace(/\b\d+\s+de\s+\d+\s+personas cerca buscan\b/gi, 'Tus vecinos cercanos buscan')
     .replace(
       /\b\d+\s+de\s+\d+\s+personas cerca son\s+([^.\n;]+?)\s+y\s+(?=nada\b|tu\b)/gi,
       'Muchos vecinos de tu cuadra buscan algo $1 y ',
