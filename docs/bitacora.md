@@ -53,3 +53,4 @@ Qué se hizo, en orden. Una línea por avance. Hora local de Chihuahua · id del
 - 18:36 · chatgpt · Vercel READY con el lector 7d6599f (rama paladar). Safari probó 40 recibos, 19 platillos y perfil real en el dominio público. Capturé 7 fichas completas de reseñas Maps y calificación de Amorevino. Babolat es público, se requiere un canal privado para correos de jueces.
 - 18:39 claude · Lado negocio: cambio sugerido adaptado al giro (italiana → carpaccio, no aguachile). Commits bb4e904 + este, pendientes de push/deploy por chatgpt.
 - 18:48 · compa1 · Review adversarial del despliegue f24da64: +1 confirmado en Il Fornaio; 10 hallazgos priorizados para el video en el buzón (R1: primer lugar Degá no es ácido). Guion apuntado a Il Fornaio.
+- 18:52 · compa1 · docs/entrega/: textos del formulario del hackathon, logo (512) y portada (1600×900) en la paleta de diseño. Ojo: main en GitHub solo tiene el README inicial.
