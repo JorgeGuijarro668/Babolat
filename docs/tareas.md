@@ -14,7 +14,7 @@ Antes de empezar: lee `AGENTS.md`, `docs/paladar-oculto.md`, `docs/buzon.md` y `
 - [r gemini] A1 `scripts/precache.ts`: 18 restaurantes verificados dentro de 2.5 km de la referencia → `data/restaurantes.json` con forma `Restaurant`.
 - [~ chatgpt] A2 Menús, precios y fuentes cargados en `data/cache/`. Pendientes reseñas con permiso para reutilizarlas.
 - [~ claude] A3 (sintéticos listos con scripts/sintetizar.mjs; faltan los 3 perfiles reales) `data/comunidad.json`: 20 perfiles sintéticos (`synthetic: true`) repartidos en 5 arquetipos + los 3 del equipo cuando existan.
-- [~ chatgpt] A4 Revisar B2 (¿los vectores de restaurantes tienen sentido? 3 ejemplos a mano).
+- [r chatgpt] A4 Revisar B2 (¿los vectores de restaurantes tienen sentido? 3 ejemplos a mano).
 
 ## Carril B · SI (Claude)
 - [x claude] B1 `lib/si/client.ts` + `lib/si/vision.ts`: imágenes → `Dish[]` con `FlavorVector` (JSON validado con zod).
