@@ -1,11 +1,14 @@
-// GET → busca recibos de comida en tu Gmail, la SI los descifra y devuelve el análisis completo.
-// ?solo=lista devuelve solo qué correos se leerían (para mostrarlos antes de procesar).
-// En desarrollo guarda los platillos en data/privado/ (ignorado por git) para iterar sin volver a llamar a Gmail ni a la SI.
+// GET → busca recibos de comida en tu Gmail y los lee SIN API (lib/correo/recibo.ts + lib/sabor-local.ts).
+// Solo si un recibo no se pudo leer y hay proveedor SI configurado, ese recibo va al modelo como respaldo.
+// ?solo=lista devuelve solo qué correos se leerían. En desarrollo guarda platillos en data/privado/ (ignorado por git).
 import { NextResponse, type NextRequest } from 'next/server';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { buscarRecibos } from '@/lib/correo/gmail';
+import { productosDeRecibo, restauranteDelAsunto } from '@/lib/correo/recibo';
+import { siDisponible } from '@/lib/si/client';
 import { dishesFromRecibos } from '@/lib/si/vision';
 import { analizar } from '@/lib/analizar';
+import type { Dish } from '@/lib/types';
 
 export const maxDuration = 60;
 
@@ -18,14 +21,39 @@ export async function GET(req: NextRequest) {
     const recibos = await buscarRecibos(token, max);
     const lista = recibos.map(({ id, fecha, asunto, remitente }) => ({ id, fecha, asunto, remitente }));
     if (url.searchParams.get('solo') === 'lista') return NextResponse.json({ recibos: lista });
-    if (!process.env.SI_API_KEY) return NextResponse.json({ error: 'Falta SI_API_KEY', recibos: lista }, { status: 500 });
 
-    const dishes = await dishesFromRecibos(recibos);
+    const dishes: Dish[] = [];
+    const sinLeer: typeof recibos = [];
+    const vistos = new Map<string, number>(); // un pedido puede llegar dos veces (recibo y propina): queda el más completo
+    recibos.forEach((r, i) => {
+      const ps = productosDeRecibo(r.texto, r.fecha, restauranteDelAsunto(r.asunto), `r${i + 1}`).filter((d) => (d.pagadoMXN ?? 999) >= 40);
+      if (!ps.length) { if (!/receipt|recibo/i.test(r.texto)) sinLeer.push(r); return; }
+      const clave = `${ps[0].restaurantId ?? ''}|${(r.fecha || '').slice(0, 10)}`;
+      const previo = vistos.get(clave);
+      if (previo !== undefined) {
+        if ((dishes[previo].pagadoMXN ?? 0) < (ps[0].pagadoMXN ?? 0)) dishes[previo] = ps[0];
+        return;
+      }
+      vistos.set(clave, dishes.length);
+      dishes.push(...ps);
+    });
+    let respaldo = 0;
+    if (sinLeer.length && siDisponible()) {
+      const extra = await dishesFromRecibos(sinLeer).catch(() => []);
+      respaldo = extra.length;
+      dishes.push(...extra.map((d, i) => ({ ...d, id: `si-${i + 1}` })));
+    }
+
     if (process.env.NODE_ENV === 'development') {
       await mkdir('data/privado', { recursive: true });
       await writeFile(`data/privado/platillos-${Date.now()}.json`, JSON.stringify({ recibos: lista, dishes }, null, 2));
     }
-    return NextResponse.json({ ...analizar(`correo-${Date.now()}`, dishes), recibos: lista, ejemplo: false });
+    return NextResponse.json({
+      ...analizar(`correo-${Date.now()}`, dishes),
+      recibos: lista,
+      lectura: { local: dishes.length - respaldo, respaldoSI: respaldo, recibosSinLeer: sinLeer.length - (respaldo ? sinLeer.length : 0) },
+      ejemplo: false,
+    });
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 });
   }

@@ -2,7 +2,7 @@
 // Variables: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, APP_URL (http://localhost:3000), CORREO_QUERY (opcional).
 const SCOPE = 'https://www.googleapis.com/auth/gmail.readonly';
 export const DEFAULT_QUERY =
-  '(from:uber.com subject:"Uber Eats") OR (from:rappi.com subject:(pedido OR recibo)) OR (from:didiglobal.com subject:(pedido OR recibo)) newer_than:2y';
+  '((from:uber.com (subject:"order with Uber Eats" OR subject:"pedido con Uber Eats" OR subject:"pedido de Uber Eats")) OR (from:rappi.com subject:(pedido OR recibo)) OR (from:didiglobal.com subject:(pedido OR recibo))) newer_than:2y';
 
 const redirectUri = () => `${process.env.APP_URL || 'http://localhost:3000'}/api/correo/callback`;
 
