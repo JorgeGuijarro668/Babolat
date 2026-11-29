@@ -80,6 +80,7 @@ export type Match = {
   recommendedDishId?: string;
   reasons: string[]; // "tú decides por ácido y precio; aquí lo eligen por sabor"
   tipo?: 'para-ti' | 'para-cambiar'; // para-cambiar = sal de tu rutina sin alejarte de tu gusto
+  opciones?: { dishId: string; name: string; priceMXN?: number; nota: string }[]; // 3 opciones para elegir, no una orden
 };
 
 // ---- Dos lados: comunidad e insights para restaurantes ----
@@ -105,6 +106,9 @@ export type RestaurantChange = {
   porque: string; // "nada en tu menú pasa de 2/5 en ácido"
   personasQueLoPiden: number; // conteo en la comunidad cercana
   porcentajeComunidad: number; // 0–100
+  significado?: string; // qué quiere decir ese sabor en palabras de cocina: "limón, tomatillo, vinagre, frutas cítricas"
+  ejemplos?: string[]; // 3 platillos concretos que podría hacer SU cocina, con precio
+  accion?: string; // el paso concreto: "Ponlo 2 semanas como especial y cuenta cuántos lo piden"
 };
 
 export type RestaurantInsight = {

@@ -11,7 +11,12 @@ export function match(p: TasteProfile, rs: Restaurant[], at?: { lat: number; lng
   const topDriver = (Object.entries(p.drivers) as [keyof DecisionDrivers, number][]).sort((a, b) => b[1] - a[1])[0][0];
   const todos = rs
     .map((r) => {
-      const best = (r.menu ?? []).map((d) => ({ d, s: affinity(p.flavor, d.flavor) })).sort((a, b) => b.s - a.s)[0];
+      const orden = (r.menu ?? []).map((d) => ({ d, s: affinity(p.flavor, d.flavor) })).sort((a, b) => b.s - a.s);
+      const best = orden[0];
+      const opciones = orden.slice(0, 3).map(({ d }) => {
+        const lo = topAxes(d.flavor, 2).map((a) => AXIS_LABEL[a]);
+        return { dishId: d.id, name: d.name, priceMXN: d.priceMXN, nota: lo.join(' y ') };
+      });
       const flavorFit = best ? best.s : affinity(p.flavor, r.flavor);
       let valueFit = 0;
       for (const [drv, val] of Object.entries(DRIVER_TO_VALUE) as [keyof DecisionDrivers, keyof RestaurantValue][])
@@ -26,7 +31,7 @@ export function match(p: TasteProfile, rs: Restaurant[], at?: { lat: number; lng
       const ev = r.valueEvidence.find((e) => e.positive !== false && e.aspect === aspect) ?? r.valueEvidence.find((e) => e.positive !== false);
       const reasons = [
         best
-          ? `Pide ${best.d.name}${best.d.priceMXN ? ` ($${best.d.priceMXN})` : ''}: ${shared.length ? shared.join(', ') : 'cerca de tu perfil'}, como lo que repites`
+          ? `Va con lo que repites (${shared.length ? shared.join(', ') : 'tu paleta'}). Elige entre ${orden.slice(0, 3).map((o) => o.d.name).join(', ')}`
           : `Su menú es ${topAxes(r.flavor, 2).map((a) => AXIS_LABEL[a]).join(' y ')}`,
         ev ? `Tú decides por ${topDriver}; aquí lo eligen por ${ev.aspect}: ${ev.quote}` : `Tú decides por ${topDriver}`,
       ];
@@ -36,7 +41,7 @@ export function match(p: TasteProfile, rs: Restaurant[], at?: { lat: number; lng
         const lider = [...vecinos].sort((a, b) => b.value[aspect] - a.value[aspect])[0]?.id === r.id && vecinos.length > 1;
         reasons.push(`A ${km.toFixed(1)} km${lider ? ` · el mejor en ${aspect} de ${vecinos.length} lugares de su zona` : ''}`);
       }
-      const m: Match = { personId: p.personId, restaurantId: r.id, score: Math.min(99, score), recommendedDishId: best?.d.id, reasons, tipo: 'para-ti' };
+      const m: Match = { personId: p.personId, restaurantId: r.id, score: Math.min(99, score), recommendedDishId: best?.d.id, reasons, tipo: 'para-ti', opciones };
       return { m, flavorFit, km, best };
     });
   const cerca = (x: { km?: number }) => !at || (x.km ?? 0) <= radioKm * 3;
